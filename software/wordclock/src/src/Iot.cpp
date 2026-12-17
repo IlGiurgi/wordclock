@@ -36,6 +36,11 @@
 #define NTP_SERVER "pool.ntp.org"
 // LDR MQTT topic publish interval in ms.
 #define MQTT_LDR_PUBLISH_INTERVAL 15000
+// Sensors are only published when they change, and all of them this often.
+#define MQTT_HEARTBEAT_INTERVAL 300000
+// Smallest changes worth publishing.
+#define MQTT_LDR_MIN_CHANGE 20
+#define MQTT_RSSI_MIN_CHANGE 3
 // Delay between MQTT connection attempts in ms, doubled after each failure.
 #define MQTT_RETRY_MIN_DELAY 1000
 #define MQTT_RETRY_MAX_DELAY 60000
@@ -602,25 +607,7 @@ void Iot::loop()
           if (MQTT_LDR_PUBLISH_INTERVAL < now - last_mqtt_report_)
           {
             last_mqtt_report_ = now;
-            uint16_t sensorValue = display_->getRawSensorValue();
-            DLOG("LDR value ");
-            DLOGLN(sensorValue);
-            mqtt_client_.publish(
-                mqtt_topic_prefix_ + "/sensor/ldr",
-                (String)sensorValue, true /* retained */, 0 /* QoS */);
-            // Not retained: a stale value must not survive a reboot.
-            mqtt_client_.publish(
-                mqtt_topic_prefix_ + "/diag/reset_reason",
-                resetReasonName(), false /* retained */, 0 /* QoS */);
-            mqtt_client_.publish(
-                mqtt_topic_prefix_ + "/diag/uptime",
-                String(uptimeSeconds()), false /* retained */, 0 /* QoS */);
-            if (!isnan(temperature_))
-            {
-              mqtt_client_.publish(
-                  mqtt_topic_prefix_ + "/sensor/temperature",
-                  String(temperature_, 2), false /* retained */, 0 /* QoS */);
-            }
+            publishDiagnostics_(now - last_mqtt_heartbeat_ >= MQTT_HEARTBEAT_INTERVAL);
           }
         }
         else
@@ -880,6 +867,7 @@ bool Iot::connectMQTT_()
   {
     publishDiscovery_(true);
   }
+  publishDiagnostics_(true);
 
   return true;
 }
@@ -936,6 +924,8 @@ void Iot::mqttMessageReceived_(String &topic, String &payload)
     if (payload == "online" && discovery_enabled_)
     {
       publishDiscovery_(true);
+      // The non retained sensors would stay unknown until they change.
+      publishDiagnostics_(true);
     }
     return;
   }
@@ -1433,6 +1423,59 @@ void Iot::publishNight_()
   mqtt_client_.publish(mqtt_topic_prefix_ + "/night/active", night_active_ ? "ON" : "OFF", false /* retained */, 0 /* QoS */);
 }
 
+void Iot::publishDiagnostics_(bool all)
+{
+  if (all)
+  {
+    last_mqtt_heartbeat_ = millis();
+    // Not retained: a stale value must not survive a reboot.
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/diag/reset_reason",
+        resetReasonName(), false /* retained */, 0 /* QoS */);
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/diag/uptime",
+        String(uptimeSeconds()), false /* retained */, 0 /* QoS */);
+  }
+
+  int ldr = display_->getRawSensorValue();
+  if (all || published_ldr_ < 0 || abs(ldr - published_ldr_) >= MQTT_LDR_MIN_CHANGE)
+  {
+    published_ldr_ = ldr;
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/sensor/ldr",
+        String(ldr), true /* retained */, 0 /* QoS */);
+  }
+
+  // The DS3231 measures in steps of 0.25 °C.
+  if (!isnan(temperature_) &&
+      (all || isnan(published_temperature_) || fabsf(temperature_ - published_temperature_) >= 0.2f))
+  {
+    published_temperature_ = temperature_;
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/sensor/temperature",
+        String(temperature_, 2), false /* retained */, 0 /* QoS */);
+  }
+
+  int rssi = WiFi.RSSI();
+  if (rssi != 0 && (all || abs(rssi - published_rssi_) >= MQTT_RSSI_MIN_CHANGE))
+  {
+    published_rssi_ = rssi;
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/diag/rssi",
+        String(rssi), false /* retained */, 0 /* QoS */);
+  }
+
+  // Lowest free heap since boot: a slow fall points to a leak.
+  uint32_t heapMin = ESP.getMinFreeHeap();
+  if (all || heapMin != published_heap_min_)
+  {
+    published_heap_min_ = heapMin;
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/diag/heap_min",
+        String(heapMin), false /* retained */, 0 /* QoS */);
+  }
+}
+
 void Iot::publishDiscovery_(bool enabled)
 {
   String mac = WiFi.macAddress();
@@ -1452,6 +1495,8 @@ void Iot::publishDiscovery_(bool enabled)
       {"sensor", "temperature"},
       {"sensor", "uptime"},
       {"sensor", "reset_reason"},
+      {"sensor", "rssi"},
+      {"sensor", "heap_min"},
       {"sensor", "led_limit"},
       {"binary_sensor", "night"},
       {"button", "notify"},
@@ -1530,6 +1575,24 @@ void Iot::publishDiscovery_(bool enabled)
     {
       doc["name"] = "Last reset";
       doc["stat_t"] = "~/diag/reset_reason";
+      doc["ent_cat"] = "diagnostic";
+    }
+    else if (object == "rssi")
+    {
+      doc["name"] = "WiFi signal";
+      doc["stat_t"] = "~/diag/rssi";
+      doc["dev_cla"] = "signal_strength";
+      doc["unit_of_meas"] = "dBm";
+      doc["stat_cla"] = "measurement";
+      doc["ent_cat"] = "diagnostic";
+    }
+    else if (object == "heap_min")
+    {
+      doc["name"] = "Lowest free memory";
+      doc["stat_t"] = "~/diag/heap_min";
+      doc["dev_cla"] = "data_size";
+      doc["unit_of_meas"] = "B";
+      doc["stat_cla"] = "measurement";
       doc["ent_cat"] = "diagnostic";
     }
     else if (object == "led_limit")

@@ -254,19 +254,18 @@ void Display::_update(int animationSpeed)
   // For all the LED animate a change from the current visible state to the new
   // one.
   const std::vector<bool> &state = _clockFace->getState();
+  _fadeFrom.resize(state.size());
+  _fadeTo.resize(state.size());
 
-  for (int index = 0; index < state.size(); index++)
+  for (uint16_t index = 0; index < state.size(); index++)
   {
-    RgbColor originalColor = _pixels.GetPixelColor(index);
-    RgbColor targetColor = _off ? black : (state[index] ? _litColor(index) : black);
+    _fadeFrom[index] = _pixels.GetPixelColor(index);
+    _fadeTo[index] = _off ? black : (state[index] ? _litColor(index) : black);
 
-    AnimUpdateCallback animUpdate = [=](const AnimationParam &param) {
+    _animations.StartAnimation(index, animationSpeed, [this, index](const AnimationParam &param) {
       float progress = NeoEase::QuadraticIn(param.progress);
-      RgbColor updatedColor = RgbColor::LinearBlend(
-          originalColor, targetColor, progress);
-      _pixels.SetPixelColor(index, updatedColor);
-    };
-    _animations.StartAnimation(index, animationSpeed, animUpdate);
+      _pixels.SetPixelColor(index, RgbColor::LinearBlend(_fadeFrom[index], _fadeTo[index], progress));
+    });
   }
 }
 

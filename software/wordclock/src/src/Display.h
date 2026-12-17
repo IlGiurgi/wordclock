@@ -182,6 +182,12 @@ private:
   // Updates pixel color on the display.
   void _update(int animationSpeed = TIME_CHANGE_ANIMATION_SPEED);
 
+  // Start and end color of each pixel during a fade. Kept here so the fade
+  // callbacks only capture the pixel index and fit in std::function without
+  // a heap allocation: a fade used to allocate once per pixel.
+  std::vector<RgbColor> _fadeFrom;
+  std::vector<RgbColor> _fadeTo;
+
   // To know which pixels to turn on and off, one needs to know which letter
   // matches which LED, and the orientation of the display. This is the job
   // of the clockFace.

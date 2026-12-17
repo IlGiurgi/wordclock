@@ -93,6 +93,9 @@ private:
   bool connectMqttOptions_();
   // Publishes (or removes) the Home Assistant MQTT discovery configs.
   void publishDiscovery_(bool enabled);
+  // Publishes the sensors and diagnostics that changed, or all when all is
+  // true.
+  void publishDiagnostics_(bool all);
   // Publishes the night mode settings.
   void publishNight_();
   // Updates the night mode from a JSON payload, returns false if invalid.
@@ -147,6 +150,13 @@ private:
 
   // Timestamp of last MQTT push.
   unsigned long last_mqtt_report_ = 0;
+  // When all sensors were last published, changed or not.
+  unsigned long last_mqtt_heartbeat_ = 0;
+  // Last values published, to send only changes.
+  int published_ldr_ = -1;
+  float published_temperature_ = NAN;
+  int published_rssi_ = 0;
+  uint32_t published_heap_min_ = 0;
   // Whether an animation was playing, to report the effect again when it ends.
   bool animating_ = false;
 
