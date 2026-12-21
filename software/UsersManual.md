@@ -99,9 +99,9 @@ The API is disabled by default because it is not secured. It was created to allo
 
 When enabled, the following routes are activated:
 - `http://<clock IP>/api/color/get` -> returns the HTML code of the currenly set color
-- `http://<clock IP>/api/matrix/set/<payload>` -> activates Paint mode and displays the payload, see [Paint](#paint) for details
+- `http://<clock IP>/api/matrix/set/<payload>` -> activates Paint mode and displays the payload, see [Paint](#paint) for details (error 400 when it is shorter than 110 characters, 409 when the display is off)
 - `http://<clock IP>/api/matrix/unset` -> exits Paint mode and returns to displaying time
-- `http://<clock IP>/api/text/set` -> scrolls a custom text, then returns to displaying time, see [Text scroller](#text-scroller) for details
+- `http://<clock IP>/api/text/set` -> scrolls a custom text, then returns to displaying time, see [Text scroller](#text-scroller) for details (error 409 when the display is off)
 
 ## MQTT client
 

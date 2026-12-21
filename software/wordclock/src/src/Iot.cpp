@@ -39,7 +39,8 @@
 // Sensors are only published when they change, and all of them this often.
 #define MQTT_HEARTBEAT_INTERVAL 300000
 // Smallest changes worth publishing.
-#define MQTT_LDR_MIN_CHANGE 20
+// The light sensor wanders by about 100 (of 4095) with a steady light.
+#define MQTT_LDR_MIN_CHANGE 200
 #define MQTT_RSSI_MIN_CHANGE 3
 // Delay between MQTT connection attempts in ms, doubled after each failure.
 #define MQTT_RETRY_MIN_DELAY 1000
@@ -65,6 +66,8 @@
 // Home Assistant MQTT discovery prefix and birth topic.
 #define HA_DISCOVERY_PREFIX "homeassistant"
 #define HA_STATUS_TOPIC "homeassistant/status"
+// Wait after a Home Assistant restart before publishing the states, in ms.
+#define HA_REFRESH_DELAY 10000
 
 // Set by the SNTP task, logged from the main loop.
 volatile bool ntp_synced = false;
@@ -481,6 +484,11 @@ void Iot::setup()
         web_server_.send(400, "text/plain", "Error: the text paylod cannot exceed 200 characters");
         return;
       }
+      if (!display_->isOn())
+      {
+        web_server_.send(409, "text/plain", "Error: the display is off");
+        return;
+      }
       web_server_.send(HTTP_OK, "text/plain", "OK");
       scrollText_(payload, textColor, scrollSpeed, rtl);
     }
@@ -488,7 +496,16 @@ void Iot::setup()
   web_server_.on(UriBraces("/api/matrix/set/{}"), [this]() {
     if (checkAPIEnabledOr403_()) {    
       String payload = web_server_.pathArg(0);
-      setMatrixFromPayload_(payload);
+      if (!display_->isOn())
+      {
+        web_server_.send(409, "text/plain", "Error: the display is off");
+        return;
+      }
+      if (!setMatrixFromPayload_(payload))
+      {
+        web_server_.send(400, "text/plain", "Error: the drawing needs 110 characters");
+        return;
+      }
       web_server_.send(HTTP_OK, "text/plain", "OK");
     }
   });
@@ -589,7 +606,9 @@ void Iot::loop()
       {
         if (mqtt_client_.connected())
         {
-          bool animating = display_->getMode() == Display::Mode::ANIMATION;
+          // The boot animation has its own mode.
+          bool animating = display_->getMode() == Display::Mode::ANIMATION ||
+                           display_->getMode() == Display::Mode::BOOT;
           if (animating_ && !animating)
           {
             mqtt_client_.publish(
@@ -607,7 +626,18 @@ void Iot::loop()
           if (MQTT_LDR_PUBLISH_INTERVAL < now - last_mqtt_report_)
           {
             last_mqtt_report_ = now;
-            publishDiagnostics_(now - last_mqtt_heartbeat_ >= MQTT_HEARTBEAT_INTERVAL);
+            bool heartbeat = now - last_mqtt_heartbeat_ >= MQTT_HEARTBEAT_INTERVAL;
+            if (heartbeat)
+            {
+              publishStates_();
+            }
+            publishDiagnostics_(heartbeat);
+          }
+          if (ha_refresh_pending_ && now - ha_refresh_ms_ >= HA_REFRESH_DELAY)
+          {
+            ha_refresh_pending_ = false;
+            publishStates_();
+            publishDiagnostics_(true);
           }
         }
         else
@@ -853,16 +883,7 @@ bool Iot::connectMQTT_()
   mqtt_client_.publish(
       mqtt_topic_prefix_ + "/light/color",
       rgbToMqttString_(display_->getColor()), true /* retained */, 0 /* QoS */);
-  // Publish current LED current budget.
-  mqtt_client_.publish(
-      mqtt_topic_prefix_ + "/light/limit",
-      String(display_->getMaxMilliamps()), false /* retained */, 0 /* QoS */);
-  // Publish current lighting effect.
-  mqtt_client_.publish(
-      mqtt_topic_prefix_ + "/light/effect",
-      Display::effectName(display_->getEffect()), false /* retained */, 0 /* QoS */);
-  publishNight_();
-  publishWled_();
+  publishStates_();
   if (discovery_enabled_)
   {
     publishDiscovery_(true);
@@ -924,8 +945,10 @@ void Iot::mqttMessageReceived_(String &topic, String &payload)
     if (payload == "online" && discovery_enabled_)
     {
       publishDiscovery_(true);
-      // The non retained sensors would stay unknown until they change.
-      publishDiagnostics_(true);
+      // The states that are not retained would stay unknown. Home Assistant
+      // subscribes to them only after handling the configs: send them later.
+      ha_refresh_pending_ = true;
+      ha_refresh_ms_ = millis();
     }
     return;
   }
@@ -1310,13 +1333,14 @@ void Iot::publishWled_()
   mqtt_client_.publish(mqtt_topic_prefix_ + "/wled/live", display_->getMode() == Display::Mode::REALTIME ? "ON" : "OFF", false /* retained */, 0 /* QoS */);
 }
 
-void Iot::setMatrixFromPayload_(const String &payload) {
-  if (payload.length() >= 110) {
-    display_->setMatrix(Palette::stringToRgb(payload, display_->getColor()));
-  } else {
+bool Iot::setMatrixFromPayload_(const String &payload) {
+  if (payload.length() < 110) {
     DLOG("Matrix payload is too short :");
     DLOGLN(payload.length());
+    return false;
   }
+  display_->setMatrix(Palette::stringToRgb(payload, display_->getColor()));
+  return true;
 }
 
 void Iot::scrollText_(String &text, RgbColor color, int speed, bool rightToLeft) {
@@ -1421,6 +1445,22 @@ void Iot::publishNight_()
   serializeJson(doc, payload);
   mqtt_client_.publish(mqtt_topic_prefix_ + "/night", payload, false /* retained */, 0 /* QoS */);
   mqtt_client_.publish(mqtt_topic_prefix_ + "/night/active", night_active_ ? "ON" : "OFF", false /* retained */, 0 /* QoS */);
+}
+
+void Iot::publishStates_()
+{
+  mqtt_client_.publish(
+      mqtt_topic_prefix_ + "/light/limit",
+      String(display_->getMaxMilliamps()), false /* retained */, 0 /* QoS */);
+  // During an animation the effect state is its name, until it ends.
+  if (!animating_)
+  {
+    mqtt_client_.publish(
+        mqtt_topic_prefix_ + "/light/effect",
+        Display::effectName(display_->getEffect()), false /* retained */, 0 /* QoS */);
+  }
+  publishNight_();
+  publishWled_();
 }
 
 void Iot::publishDiagnostics_(bool all)

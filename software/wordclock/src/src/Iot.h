@@ -98,6 +98,9 @@ private:
   void publishDiagnostics_(bool all);
   // Publishes the night mode settings.
   void publishNight_();
+  // Publishes the states that are not retained: LED limit, effect, night mode
+  // and WLED settings.
+  void publishStates_();
   // Updates the night mode from a JSON payload, returns false if invalid.
   bool setNightFromJson_(const String &payload);
   // Handles incoming MQTT messages.
@@ -113,7 +116,8 @@ private:
   // Runs a command posted by the control panel of the page.
   void handleControl_();
   // Updates the display with an arbitrary payload.
-  void setMatrixFromPayload_(const String &payload);
+  // Returns false when the payload is too short for a drawing.
+  bool setMatrixFromPayload_(const String &payload);
   // Scrolls an arbirary text payload on the display.
   void scrollText_(String &text, RgbColor color, int speed, bool rightToLeft);
 
@@ -159,6 +163,10 @@ private:
   uint32_t published_heap_min_ = 0;
   // Whether an animation was playing, to report the effect again when it ends.
   bool animating_ = false;
+  // Set when Home Assistant restarted, to publish the states again once it
+  // has subscribed to them.
+  bool ha_refresh_pending_ = false;
+  unsigned long ha_refresh_ms_ = 0;
 
   // Receives DDP and WLED streams and sync notifications.
   WledReceiver wled_;

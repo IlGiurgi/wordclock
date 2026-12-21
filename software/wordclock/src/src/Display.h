@@ -72,10 +72,11 @@ public:
   void setOn();
   bool isOn() { return !_off; }
   
+  // Shows a drawing until clearMatrix() or setOff(). Ignored while off.
   void setMatrix(std::vector<RgbColor> colorValues);
   void clearMatrix();
   // Scrolls the text once, then returns to the clock. Runs from loop(), so
-  // MQTT and the web server keep working while it scrolls.
+  // MQTT and the web server keep working while it scrolls. Ignored while off.
   void scrollText(String text, RgbColor textColor, int speed = 200, bool rightToLeft = false);
   enum Mode {
     BOOT,

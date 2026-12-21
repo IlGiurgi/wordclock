@@ -230,10 +230,11 @@ void Display::setColor(const RgbColor &color)
 void Display::setOff()
 {
   _off = true;
-  if (_mode == ANIMATION || _mode == TICKER || _mode == REALTIME)
+  if (_mode == MATRIX || _mode == ANIMATION || _mode == TICKER || _mode == REALTIME)
   {
     _particles.clear();
     _tickerText = "";
+    _matrix_buf.clear();
     _mode = CLOCK;
   }
   _update();
@@ -1124,6 +1125,10 @@ void Display::runBootAnimation()
 
 void Display::setMatrix(std::vector<RgbColor> colorValues)
 {
+  if (_off)
+  {
+    return;
+  }
   _animations.StopAll();
   _mode = MATRIX;
   _clockFace->clearDisplay();
@@ -1158,6 +1163,10 @@ void Display::_displayCharacter(const FontTable &fontTable, char character, int 
 
 void Display::scrollText(String text, RgbColor textColor, int speed, bool rightToLeft)
 {
+  if (_off)
+  {
+    return;
+  }
   DLOGLN("Ticker activated");
   DLOGLN(text);
 
