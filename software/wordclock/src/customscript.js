@@ -37,8 +37,10 @@ document.addEventListener(
             });   
         }
 
-        //No fear...
-        (async () => {
+        // Suggests the WiFi networks around. The scan takes the clock off its own
+        // network for up to 8 s, so only do it when the name is being edited.
+        const ssidEl = document.getElementById("iwcWifiSsid");
+        ssidEl && ssidEl.addEventListener("focus", async () => {
             let done = false;
 
             // Add placeholder.
@@ -96,7 +98,7 @@ document.addEventListener(
                     done = true;
                 }
             }
-        })();
+        }, { once: true });
 
         // Replaces inputs with data-options attribute with proper select elements.
         // Inspiration: https://github.com/prampec/IotWebConf/issues/29#issuecomment-533751475

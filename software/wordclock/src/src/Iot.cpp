@@ -839,6 +839,9 @@ void Iot::handleConfigSaved_()
 
 void Iot::handleWifiConnection_()
 {
+  // Power saving delays every packet by up to some 400 ms, and the clock is
+  // always plugged in.
+  WiFi.setSleep(false);
   DLOGLN("Wifi connected.");
   eventLog("WiFi connected");
   if (parseBooleanValue(boot_animation_enabled_value_) && firstWifiConnection_)
