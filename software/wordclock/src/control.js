@@ -24,6 +24,7 @@
   let letters = '';
   let clockSeconds = null;
   let clockAt = 0;
+  let polledAt = 0;
 
   // Tiny element builder: h('div', {class: 'x', onclick: f}, child, ...).
   function h(tag, attrs, ...children) {
@@ -89,7 +90,7 @@
 
   async function send(cmd, value, doneText) {
     try {
-      const response = await fetch('control', {
+      const response = await ask('control', {
         method: 'POST',
         body: new URLSearchParams({ cmd: cmd, value: value }),
       });
@@ -104,6 +105,16 @@
     } catch (e) {
       toast('The clock did not accept it (' + e.message + ')', true);
     }
+  }
+
+  // The clock serves one request at a time: ask for one thing after the
+  // other, or the requests pile up and the page stalls.
+  let queue = Promise.resolve();
+  function ask(url, options) {
+    const answer = queue.then(() => fetch(url, Object.assign({ cache: 'no-store', signal: AbortSignal.timeout(8000) }, options)));
+    // The next request waits until this answer is read completely.
+    queue = answer.then((r) => r.clone().arrayBuffer()).catch(() => { });
+    return answer;
   }
 
   // Sends at most one command per interval while a slider moves.
@@ -209,7 +220,7 @@
       return;
     }
     try {
-      const response = await fetch('frame', { cache: 'no-store' });
+      const response = await ask('frame');
       if (response.ok) {
         paintFrame(await response.text());
       }
@@ -386,7 +397,7 @@
 
   async function loadLog() {
     try {
-      const response = await fetch('state?log=1', { cache: 'no-store' });
+      const response = await ask('state?log=1');
       const data = await response.json();
       const lines = (data.log || '').trim().split('\n').filter((l) => l);
       $('ctlLogText').textContent = lines.length ? lines.reverse().join('\n') : 'Nothing happened since the start.';
@@ -490,7 +501,7 @@
       return;
     }
     try {
-      const response = await fetch('state', { cache: 'no-store' });
+      const response = await ask('state');
       if (response.ok) {
         render(await response.json());
         document.body.classList.remove('offline');
@@ -500,6 +511,16 @@
       document.body.classList.add('offline');
       $('ctlLink').textContent = 'No answer';
     }
+  }
+
+  // Each round starts after the previous one was answered.
+  async function poll() {
+    if (Date.now() - polledAt >= STATE_MS) {
+      polledAt = Date.now();
+      await refresh();
+    }
+    await loadFrame();
+    setTimeout(poll, FRAME_MS);
   }
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -536,9 +557,7 @@
     } catch (e) { }
     showTab(TABS.some((t) => t[0] === tab) ? tab : 'light');
     setLetters(lang);
-    refresh().then(loadFrame);
-    setInterval(refresh, STATE_MS);
-    setInterval(loadFrame, FRAME_MS);
+    poll();
     setInterval(tickClock, 1000);
     document.addEventListener('visibilitychange', () => {
       refresh();

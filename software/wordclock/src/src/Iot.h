@@ -15,6 +15,28 @@
 // Maximum length of a single IoT configuration value.
 #define IOT_CONFIG_VALUE_LENGTH 16
 
+// Browsers open spare connections and leave them silent. The stock server
+// waits 5 s on each one before it serves the next client: drop a silent
+// client early when another one is waiting.
+class ImpatientWebServer : public WebServer
+{
+public:
+  using WebServer::WebServer;
+  void handleClient() override
+  {
+    if (_currentStatus == HC_WAIT_READ && !_currentClient.available() &&
+        millis() - _statusChange > SILENT_CLIENT_WAIT_MS && _server.hasClient())
+    {
+      _currentClient = WiFiClient();
+      _currentStatus = HC_NONE;
+    }
+    WebServer::handleClient();
+  }
+
+private:
+  static const unsigned long SILENT_CLIENT_WAIT_MS = 150;
+};
+
 class Iot
 {
 public:
@@ -131,7 +153,7 @@ private:
   // Configuration portal's DNS server.
   DNSServer dns_server_;
   // Configuration portal's web server.
-  WebServer web_server_;
+  ImpatientWebServer web_server_;
   // Server for OTA firmware update.
   HTTPUpdateServer http_updater_;
   // MQTT client.
