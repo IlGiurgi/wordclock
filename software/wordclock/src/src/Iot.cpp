@@ -464,6 +464,17 @@ void Iot::setup()
     web_server_.send(HTTP_OK, "text/javascript", (char *)control_js_start);
   });
   web_server_.on("/state", HTTP_GET, [this]() { handleState_(); });
+  // What the LEDs show, for the live copy of the clock on the page.
+  web_server_.on("/frame", HTTP_GET, [this]() {
+    if (!checkAdminOr401_())
+    {
+      return;
+    }
+    String body;
+    display_->frameHex(body);
+    web_server_.sendHeader("Cache-Control", "no-store");
+    web_server_.send(HTTP_OK, "text/plain", body);
+  });
   web_server_.on("/control", HTTP_POST, [this]() { handleControl_(); });
 
   web_server_.on(UriBraces("/api/text/set/{}"), [this]() {
@@ -1202,6 +1213,7 @@ void Iot::handleState_()
   doc["api"] = parseBooleanValue(api_enabled_value_);
 
   doc["on"] = display_->isOn();
+  doc["lang"] = parseNumberValue(clockface_language_value_, 0, 10, 0);
   HtmlColor(display_->getColor()).ToNumericalString(text, sizeof(text));
   doc["color"] = text;
   Display::Mode mode = display_->getMode();

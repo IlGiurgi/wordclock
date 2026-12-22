@@ -148,6 +148,11 @@ public:
   void setRealtimeOverlay(bool overlay);
   bool realtimeOverlay() { return _realtimeOverlay; }
 
+  // Appends what the LEDs show, before night and current dimming: the 110
+  // letters row by row from the top left, then the corners clockwise from
+  // the top left, 6 hex digits each.
+  void frameHex(String &out);
+
   // Brightness of the night mode in percent, 100 when it is not active.
   void setNightLevel(uint8_t percent);
 

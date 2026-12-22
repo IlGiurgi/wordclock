@@ -177,6 +177,34 @@ void Display::_drawRealtime()
   }
 }
 
+void Display::frameHex(String &out)
+{
+  static const char digits[] = "0123456789abcdef";
+  auto append = [&](uint16_t pixel) {
+    RgbColor color = _pixels.GetPixelColor(pixel);
+    const uint8_t channels[] = {color.R, color.G, color.B};
+    for (uint8_t value : channels)
+    {
+      out += digits[value >> 4];
+      out += digits[value & 15];
+    }
+  };
+  out.reserve(out.length() + (NEOPIXEL_ROWS * NEOPIXEL_COLUMNS + NEOPIXEL_SIGNALS) * 6);
+  for (int y = 0; y < NEOPIXEL_ROWS; y++)
+  {
+    for (int x = 0; x < NEOPIXEL_COLUMNS; x++)
+    {
+      append(_clockFace->map(x, y));
+    }
+  }
+  const ClockFace::Corners corners[] = {ClockFace::TopLeft, ClockFace::TopRight,
+                                        ClockFace::BottomRight, ClockFace::BottomLeft};
+  for (ClockFace::Corners corner : corners)
+  {
+    append(_clockFace->mapMinute(corner));
+  }
+}
+
 void Display::setRealtimeOverlay(bool overlay)
 {
   _realtimeOverlay = overlay;
