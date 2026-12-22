@@ -17,6 +17,15 @@
     boot: 'Starting up', clock: 'Showing the time', matrix: 'Showing a drawing',
     text: 'Scrolling a text', animation: 'Playing an animation', stream: 'Showing a stream',
   };
+  // Colors of drawings and texts, in the order of the clock's palette. x is
+  // the color of the letters, f is black.
+  const PALETTE = ['ffffff', 'fbf305', 'ff6403', 'dd0907', 'f20884', '4700a5', '0000d3', '02abea',
+    '1fb714', '006412', '562c05', '90713a', 'c0c0c0', '808080', '404040', '000000'];
+  const INKS = ['White', 'Yellow', 'Orange', 'Red', 'Pink', 'Purple', 'Blue', 'Sky', 'Green', 'Dark green',
+    'Brown', 'Tan', 'Light grey', 'Grey', 'Dark grey', 'Eraser'];
+  // The letters are never fainter than this share of full brightness: below
+  // it the LEDs are off.
+  const DIMMEST = 0.2;
   const STATE_MS = 5000;
   const FRAME_MS = 1000;
   let state = null;
@@ -25,6 +34,20 @@
   let clockSeconds = null;
   let clockAt = 0;
   let polledAt = 0;
+  // The chosen color at full brightness, the brightness in percent and the
+  // color last sent.
+  let base = '#ffffff';
+  let level = 100;
+  let sentColor = '';
+  let sentAt = 0;
+  // What the LEDs show, and the connection that sends it.
+  let frame = '';
+  let live = null;
+  let shown = [];
+  // The drawing: 110 palette digits, or null when not drawing.
+  let draft = null;
+  let undo = [];
+  let ink = '0';
 
   // Tiny element builder: h('div', {class: 'x', onclick: f}, child, ...).
   function h(tag, attrs, ...children) {
@@ -73,6 +96,21 @@
     return Math.round((hue * 60 + 360) % 360);
   }
 
+  // The LEDs give light in proportion to the value, a screen does not.
+  const eye = (v) => Math.round(255 * Math.pow(v / 255, 1 / 2.6));
+  const eyeColor = (hex) => 'rgb(' + hexToRgb('#' + hex).map(eye).join(',') + ')';
+
+  function scaled(hex, share) {
+    return '#' + hexToRgb(hex).map((v) => two(Math.round(v * share).toString(16))).join('');
+  }
+
+  // Splits a color into the one at full brightness and its brightness.
+  function setBase(hex) {
+    const max = Math.max(...hexToRgb(hex));
+    base = max ? scaled(hex, 255 / max) : '#ffffff';
+    level = Math.max(1, Math.min(100, Math.round((max / 255 - DIMMEST) / (1 - DIMMEST) * 100)));
+  }
+
   function duration(seconds) {
     const d = Math.floor(seconds / 86400);
     const hh = Math.floor((seconds % 86400) / 3600);
@@ -100,8 +138,11 @@
       if (doneText) {
         toast(doneText);
       }
-      setTimeout(refresh, 400);
-      setTimeout(loadFrame, 250);
+      clearTimeout(send.timer);
+      send.timer = setTimeout(refresh, 400);
+      if (!live) {
+        setTimeout(loadFrame, 250);
+      }
     } catch (e) {
       toast('The clock did not accept it (' + e.message + ')', true);
     }
@@ -117,22 +158,24 @@
     return answer;
   }
 
-  // Sends at most one command per interval while a slider moves.
-  function throttled(fn, interval) {
-    let last = 0;
-    let pending = null;
-    return function (value) {
-      clearTimeout(pending);
-      const wait = last + interval - Date.now();
-      if (wait <= 0) {
-        last = Date.now();
-        fn(value);
-      } else {
-        pending = setTimeout(() => {
-          last = Date.now();
-          fn(value);
-        }, wait);
+  // Calls fn with the newest value only, one call at a time, while a slider
+  // moves or a finger draws.
+  function newest(fn) {
+    let next = null;
+    let busy = false;
+    return async function (value) {
+      next = [value];
+      if (busy) {
+        return;
       }
+      busy = true;
+      while (next) {
+        const args = next;
+        next = null;
+        await fn(...args);
+        await new Promise((r) => setTimeout(r, 40));
+      }
+      busy = false;
     };
   }
 
@@ -159,9 +202,10 @@
       h('div', { class: 'grid', id: 'ctlGrid' }, cells),
       [0, 1, 2, 3].map(() => h('i', { class: 'dot' })));
     setTimeout(() => face.classList.remove('boot'), 1900);
+    drawOn(face);
     // The slab leans a little towards the pointer.
     face.addEventListener('pointermove', (e) => {
-      if (e.pointerType !== 'mouse') {
+      if (e.pointerType !== 'mouse' || face.classList.contains('drawing')) {
         return;
       }
       const r = face.getBoundingClientRect();
@@ -189,30 +233,58 @@
 
   // Paints a frame: 114 colors as hex, letters first, then the corners.
   function paintFrame(hex) {
-    const colors = [];
-    let brightest = 1;
-    for (let i = 0; i < 114; i++) {
-      const rgb = [0, 2, 4].map((o) => parseInt(hex.substr(i * 6 + o, 2), 16) || 0);
-      brightest = Math.max(brightest, ...rgb);
-      colors.push(rgb);
+    if (!shown.length) {
+      shown = Array.from($('ctlGrid').children).concat(Array.from(document.querySelectorAll('.dot')))
+        .map((cell) => ({ cell: cell, hex: '' }));
     }
-    const cells = Array.from($('ctlGrid').children).concat(Array.from(document.querySelectorAll('.dot')));
-    cells.forEach((cell, i) => {
-      const rgb = colors[i];
+    shown.forEach((led, i) => {
+      const px = hex.substr(i * 6, 6);
+      if (px === led.hex) {
+        return;
+      }
+      led.hex = px;
+      const rgb = hexToRgb('#' + px).map(eye);
       const max = Math.max(...rgb);
-      const on = max > 6;
-      cell.classList.toggle('on', on);
-      if (on) {
-        // Full color, with its strength relative to the brightest pixel.
-        cell.style.setProperty('--px', 'rgb(' + rgb.map((v) => Math.round(v * 255 / max)).join(',') + ')');
-        cell.style.setProperty('--a', (0.4 + 0.6 * max / brightest).toFixed(2));
+      led.cell.classList.toggle('on', max > 0);
+      if (max > 0) {
+        // The faintest ones stay readable on a screen.
+        const lift = Math.max(1, 80 / max);
+        led.cell.style.setProperty('--px', 'rgb(' + rgb.map((v) => Math.round(v * lift)).join(',') + ')');
       }
     });
   }
 
-  // Recolors the lit letters at once, before the next frame comes.
-  function tintFace(hex) {
-    document.querySelectorAll('#ctlGrid .on, .dot.on').forEach((cell) => cell.style.setProperty('--px', hex));
+  function gotFrame(hex) {
+    if (hex.length === 684) {
+      frame = hex;
+      if (!draft) {
+        paintFrame(hex);
+      }
+    }
+  }
+
+  // Follows the LEDs while the page is visible. When the clock has no room
+  // for another page, poll() asks for a frame every second instead.
+  function follow() {
+    if (document.hidden) {
+      if (live) {
+        live.close();
+        live = null;
+      }
+      return;
+    }
+    if (live) {
+      return;
+    }
+    const source = new EventSource('live');
+    live = source;
+    source.onmessage = (e) => gotFrame(e.data);
+    source.onerror = () => {
+      if (source.readyState === EventSource.CLOSED && live === source) {
+        live = null;
+        setTimeout(follow, 15000);
+      }
+    };
   }
 
   async function loadFrame() {
@@ -222,7 +294,7 @@
     try {
       const response = await ask('frame');
       if (response.ok) {
-        paintFrame(await response.text());
+        gotFrame(await response.text());
       }
     } catch (e) { }
   }
@@ -231,55 +303,288 @@
     if (clockSeconds === null) {
       return;
     }
-    const t = Math.floor(clockSeconds + (Date.now() - clockAt) / 1000) % 86400;
+    const exact = clockSeconds + (Date.now() - clockAt) / 1000;
+    const t = Math.floor(exact) % 86400;
+    // Again right after the next second starts.
+    clearTimeout(tickClock.timer);
+    tickClock.timer = setTimeout(tickClock, 1010 - (exact % 1) * 1000);
     $('ctlNow').replaceChildren(two(Math.floor(t / 3600)) + ':' + two(Math.floor(t / 60) % 60),
       h('small', {}, two(t % 60)));
   }
 
   // ---- Panes ----
 
+  // Shows the chosen color and brightness on their controls.
+  function showColor() {
+    const hue = hexToHue(base);
+    if (hue !== null) {
+      setValue('ctlHue', hue);
+    }
+    setValue('ctlColor', base);
+    setValue('ctlLevel', level);
+    $('ctlLevelValue').textContent = level + '%';
+    $('ctlLevel').style.setProperty('--track', 'linear-gradient(90deg,' + scaled(base, DIMMEST) + ',' + base + ')');
+    markWhite(base);
+    document.querySelectorAll('.inks [data-ink=x]').forEach((b) => (b.style.background = base));
+  }
+
+  const sendColor = newest((hex) => send('light/color/set', hexToRgb(hex).join(',')));
+
+  function pickColor(hex, percent) {
+    base = hex;
+    level = percent;
+    sentColor = scaled(base, DIMMEST + (1 - DIMMEST) * (level - 1) / 99);
+    sentAt = Date.now();
+    setAccent(base);
+    showColor();
+    sendColor(sentColor);
+  }
+
   function buildLight() {
-    const sendColor = throttled((hex) => send('light/color/set', hexToRgb(hex).join(',')), 150);
-    const pick = (hex) => {
-      setAccent(hex);
-      tintFace(hex);
-      $('ctlColor').value = hex;
-      markWhite(hex);
-      sendColor(hex);
-    };
     return [
       group('Color',
         h('input', {
           type: 'range', class: 'hue', id: 'ctlHue', min: 0, max: 359, 'aria-label': 'Hue',
-          oninput: (e) => pick(hueToHex(+e.target.value)),
+          oninput: (e) => pickColor(hueToHex(+e.target.value), level),
         }),
         h('div', { class: 'row', style: 'margin-top:10px' },
           h('div', { class: 'whites' }, WHITES.map((hex) =>
-            h('button', { type: 'button', 'data-hex': hex, title: hex, 'aria-label': 'White ' + hex, style: 'background:' + hex, onclick: () => pick(hex) }))),
+            h('button', { type: 'button', 'data-hex': hex, title: hex, 'aria-label': 'White ' + hex, style: 'background:' + hex, onclick: () => pickColor(hex, level) }))),
           h('span', { style: 'flex:1' }),
-          h('input', { type: 'color', id: 'ctlColor', title: 'Exact color', 'aria-label': 'Exact color', oninput: (e) => pick(e.target.value) })),
-        h('p', { class: 'hint' }, 'Lasts until the settings are saved again.')),
+          h('input', {
+            type: 'color', id: 'ctlColor', title: 'Exact color', 'aria-label': 'Exact color',
+            oninput: (e) => {
+              const max = Math.max(...hexToRgb(e.target.value));
+              pickColor(max ? scaled(e.target.value, 255 / max) : '#ffffff', level);
+            },
+          })),
+        h('div', { class: 'row', style: 'margin-top:8px' },
+          h('span', {}, 'Brightness'), h('span', { class: 'value', id: 'ctlLevelValue' })),
+        h('input', {
+          type: 'range', class: 'fat', id: 'ctlLevel', min: 1, max: 100, 'aria-label': 'Brightness',
+          oninput: (e) => pickColor(base, +e.target.value),
+        })),
       group('Effect', h('div', { class: 'seg', id: 'ctlEffects' })),
-      group('Play an animation', h('div', { class: 'tiles', id: 'ctlAnimations' })),
-      group('Flash or write',
+      group('Play an animation', h('div', { class: 'tiles', id: 'ctlAnimations' }),
+        h('button', { type: 'button', class: 'quiet wide', onclick: () => send('light/animation/set', 'stop', 'Stopped') }, 'Stop the animation')),
+      group('Get attention',
         h('div', { class: 'row' },
           h('input', { type: 'color', id: 'ctlFlashColor', value: '#ff3030', 'aria-label': 'Flash color' }),
           h('button', {
             type: 'button', class: 'quiet', style: 'flex:1',
             onclick: () => send('light/notify/set', JSON.stringify({ color: hexToRgb($('ctlFlashColor').value).join(','), count: 3 }), 'Flashed'),
-          }, 'Flash 3 times'),
-          h('button', { type: 'button', class: 'quiet', onclick: () => send('light/animation/set', 'stop', 'Stopped') }, 'Stop')),
-        h('div', { class: 'row', style: 'margin-top:8px' },
-          h('input', { type: 'text', id: 'ctlText', maxlength: 199, placeholder: 'Text to scroll', 'aria-label': 'Text to scroll' }),
+          }, 'Flash 3 times'))),
+    ];
+  }
+
+  // The palette as a row of buttons; pick gets the digit of the color.
+  function inks(selected, digits, pick) {
+    const row = h('div', { class: 'inks' }, digits.map((digit) => {
+      const i = parseInt(digit, 16);
+      const name = digit === 'x' ? 'Color of the letters' : INKS[i];
+      return h('button', {
+        type: 'button', 'data-ink': digit, title: name, 'aria-label': name, class: digit === selected ? 'sel' : '',
+        style: digit === 'x' ? '' : 'background:' + eyeColor(PALETTE[i]),
+        onclick: (e) => {
+          row.querySelectorAll('button').forEach((b) => b.classList.toggle('sel', b === e.currentTarget));
+          pick(digit);
+        },
+      });
+    }));
+    return row;
+  }
+
+  // ---- Drawing on the face ----
+
+  const sendDrawing = newest((digits) => send('light/matrix/set', digits));
+
+  function showDraft() {
+    paintFrame(draft.map((d) => d === 'x' ? sentColor.substring(1) || state.color.substring(1).toLowerCase() : PALETTE[parseInt(d, 16)]).join('') + '0'.repeat(24));
+    $('ctlUndo').disabled = !undo.length;
+  }
+
+  function changeDrawing(change) {
+    undo.push(draft.slice());
+    undo = undo.slice(-30);
+    change();
+    showDraft();
+    sendDrawing(draft.join(''));
+  }
+
+  // Starts from the drawing on the clock, or from an empty face.
+  function startDrawing() {
+    if (!state || !state.on) {
+      toast('Turn the display on to draw', true);
+      return false;
+    }
+    if (!draft) {
+      draft = Array.from({ length: 110 }, (_, i) => {
+        const px = frame.substr(i * 6, 6);
+        const digit = PALETTE.indexOf(px);
+        return state.mode !== 'matrix' || !px ? 'f' : digit < 0 ? 'x' : digit.toString(16);
+      });
+      undo = [];
+    }
+    return true;
+  }
+
+  function showDrawing(on) {
+    $('ctlFace').classList.toggle('drawing', on);
+    if (!on && draft) {
+      // Back to what the clock really shows.
+      draft = null;
+      paintFrame(frame);
+    }
+    if (on) {
+      $('ctlUndo').disabled = true;
+      $('ctlFace').style.setProperty('--rx', '0deg');
+      $('ctlFace').style.setProperty('--ry', '0deg');
+    }
+  }
+
+  function drawOn(face) {
+    let last = null;
+    let digit = ink;
+    const cellAt = (e) => {
+      const r = $('ctlGrid').getBoundingClientRect();
+      const x = Math.floor((e.clientX - r.left) / r.width * 11);
+      const y = Math.floor((e.clientY - r.top) / r.height * 10);
+      return x >= 0 && x < 11 && y >= 0 && y < 10 ? [x, y] : null;
+    };
+    face.addEventListener('pointerdown', (e) => {
+      const cell = cellAt(e);
+      if (!face.classList.contains('drawing') || e.button || !cell || !startDrawing()) {
+        return;
+      }
+      e.preventDefault();
+      face.setPointerCapture(e.pointerId);
+      const i = cell[1] * 11 + cell[0];
+      // Drawing again over the same color erases it.
+      digit = draft[i] === ink ? 'f' : ink;
+      last = cell;
+      changeDrawing(() => (draft[i] = digit));
+    });
+    face.addEventListener('pointermove', (e) => {
+      const cell = last && draft && cellAt(e);
+      if (!cell || (cell[0] === last[0] && cell[1] === last[1])) {
+        return;
+      }
+      // Fill the letters a fast finger skipped.
+      const steps = Math.max(Math.abs(cell[0] - last[0]), Math.abs(cell[1] - last[1]));
+      for (let s = 1; s <= steps; s++) {
+        const x = Math.round(last[0] + (cell[0] - last[0]) * s / steps);
+        const y = Math.round(last[1] + (cell[1] - last[1]) * s / steps);
+        draft[y * 11 + x] = digit;
+      }
+      last = cell;
+      showDraft();
+      sendDrawing(draft.join(''));
+    });
+    ['pointerup', 'pointercancel'].forEach((type) => face.addEventListener(type, () => (last = null)));
+  }
+
+  function buildDraw() {
+    return [
+      group('Draw on the letters',
+        h('p', { class: 'hint', style: 'margin:0 0 14px' }, 'Pick a color, then tap or drag on the clock face. The clock follows as you draw.'),
+        inks(ink, 'x0123456789abcdef'.split(''), (digit) => (ink = digit)),
+        h('div', { class: 'row', style: 'margin-top:14px' },
           h('button', {
-            type: 'button',
+            type: 'button', class: 'quiet', id: 'ctlUndo', style: 'flex:1', disabled: true,
             onclick: () => {
-              const text = $('ctlText').value.trim();
-              if (text) {
-                send('light/text/set', JSON.stringify({ text: text, delay: 150 }), 'Scrolling');
+              if (draft && undo.length) {
+                draft = undo.pop();
+                showDraft();
+                sendDrawing(draft.join(''));
               }
             },
-          }, 'Scroll'))),
+          }, 'Undo'),
+          h('button', {
+            type: 'button', class: 'quiet', style: 'flex:1',
+            onclick: () => startDrawing() && changeDrawing(() => draft.fill('f')),
+          }, 'Clear')),
+        h('button', {
+          type: 'button', class: 'wide',
+          onclick: () => {
+            draft = null;
+            undo = [];
+            $('ctlUndo').disabled = true;
+            send('light/matrix/unset', '', 'Back to the time');
+          },
+        }, 'Back to the time'),
+        h('p', { class: 'hint' }, 'The drawing stays on the clock until you go back to the time.')),
+    ];
+  }
+
+  // ---- Scrolling text ----
+
+  function buildText() {
+    const saved = { speed: 60, color: 'x', rtl: false };
+    try {
+      Object.assign(saved, JSON.parse(localStorage.getItem('wcText') || '{}'));
+    } catch (e) { }
+    // Slider from slow to fast: time per step, in ms, in even ratios.
+    const delay = () => Math.round(400 * Math.pow(0.1, saved.speed / 100));
+    // The clock only knows plain letters.
+    const plain = () => $('ctlText').value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u2018\u2019]/g, "'").replace(/[^\x20-\x7e]/g, '').trim();
+    const update = () => {
+      const text = plain();
+      const seconds = (text.length * 6 + 12) * delay() / 1000;
+      $('ctlTextTime').textContent = text ? 'Takes about ' + (seconds < 90 ? Math.round(seconds) + ' s' : Math.round(seconds / 60) + ' min') : '';
+      try {
+        localStorage.setItem('wcText', JSON.stringify(saved));
+      } catch (e) { }
+    };
+    const scroll = () => {
+      const text = plain();
+      if (!text) {
+        toast('Write a text first', true);
+      } else if (!state || !state.on) {
+        toast('Turn the display on to scroll a text', true);
+      } else if (state.mode === 'text') {
+        toast('Wait for the end of the text, or stop it', true);
+      } else {
+        send('light/text/set', JSON.stringify({ text: text, delay: delay(), color: saved.color, rtl: saved.rtl ? 1 : 0 }), 'Scrolling');
+      }
+    };
+    const direction = (rtl, label) => h('button', {
+      type: 'button', class: saved.rtl === rtl ? 'sel' : '',
+      onclick: (e) => {
+        saved.rtl = rtl;
+        e.currentTarget.parentElement.querySelectorAll('button').forEach((b) => b.classList.toggle('sel', b === e.currentTarget));
+        update();
+      },
+    }, label);
+    return [
+      group('Scroll a text',
+        h('input', {
+          type: 'text', id: 'ctlText', maxlength: 199, placeholder: 'What should it say?', 'aria-label': 'Text to scroll',
+          oninput: update, onkeydown: (e) => e.key === 'Enter' && scroll(),
+        }),
+        h('div', { class: 'row', style: 'margin-top:12px' },
+          h('span', {}, 'Speed'), h('span', { class: 'hint', style: 'margin:0', id: 'ctlTextTime' })),
+        h('div', { class: 'ends' }, h('span', {}, 'Slow'),
+          h('input', {
+            type: 'range', id: 'ctlTextSpeed', min: 0, max: 100, value: saved.speed, 'aria-label': 'Speed of the text',
+            oninput: (e) => {
+              saved.speed = +e.target.value;
+              update();
+            },
+          }), h('span', {}, 'Fast')),
+        h('label', {}, 'Color'),
+        inks(saved.color, 'x0123456789abc'.split(''), (digit) => {
+          saved.color = digit;
+          update();
+        }),
+        h('label', {}, 'Moves'),
+        h('div', { class: 'seg plain' }, direction(false, 'To the left'), direction(true, 'To the right')),
+        h('div', { class: 'row', style: 'margin-top:16px' },
+          h('button', { type: 'button', style: 'flex:1', onclick: scroll }, 'Scroll'),
+          h('button', {
+            type: 'button', class: 'quiet',
+            onclick: () => state && state.mode === 'text' && send('light/matrix/unset', '', 'Stopped'),
+          }, 'Stop'))),
     ];
   }
 
@@ -345,9 +650,10 @@
 
   const TABS = [
     ['light', 'Light', buildLight],
+    ['draw', 'Draw', buildDraw],
+    ['text', 'Text', buildText],
     ['night', 'Night', buildNight],
-    ['stream', 'Stream', buildStream],
-    ['system', 'System', buildSystem],
+    ['system', 'System', () => buildSystem().concat(buildStream())],
     ['setup', 'Setup', () => []],
   ];
 
@@ -361,6 +667,7 @@
     if (key === 'system') {
       loadLog();
     }
+    showDrawing(key === 'draw');
   }
 
   function buildConsole() {
@@ -369,7 +676,7 @@
         type: 'button', role: 'tab', 'data-tab': key, onclick: () => showTab(key),
       }, label)));
     const panes = TABS.map(([key, , build]) => h('section', { class: 'pane', 'data-tab': key, role: 'tabpanel' }, build()));
-    return h('div', { class: 'console' }, tabs, panes);
+    return h('div', { class: 'console', style: '--n:' + TABS.length }, tabs, panes);
   }
 
   function setAccent(hex) {
@@ -421,20 +728,27 @@
     $('ctlName').textContent = s.name;
     setLetters(s.lang);
     const hms = s.time.substring(11, 19).split(':').map(Number);
-    clockSeconds = hms[0] * 3600 + hms[1] * 60 + (hms[2] || 0);
-    clockAt = Date.now();
+    const seconds = hms[0] * 3600 + hms[1] * 60 + (hms[2] || 0);
+    // The clock tells whole seconds: only correct a real difference, or the
+    // seconds would jump back and forth.
+    const off = clockSeconds === null ? 9 : clockSeconds + (Date.now() - clockAt) / 1000 - seconds;
+    if (off < -0.2 || off > 1.4) {
+      clockSeconds = seconds;
+      clockAt = Date.now();
+    }
     tickClock();
     $('ctlMode').textContent = s.on ? MODES[s.mode] || s.mode : 'Display off';
     $('ctlOn').checked = s.on;
 
     const color = s.color.toLowerCase();
-    setAccent(s.on ? color : '#5b667c');
-    setValue('ctlColor', color);
-    const hue = hexToHue(color);
-    if (hue !== null) {
-      setValue('ctlHue', hue);
+    // Right after a change the state may still be the old one. The color sent
+    // from here comes back rounded: keep the exact one.
+    if (color !== sentColor && Date.now() - sentAt > 1500) {
+      setBase(color);
+      sentColor = '';
     }
-    markWhite(color);
+    showColor();
+    setAccent(s.on ? base : '#5b667c');
 
     if (first) {
       $('ctlEffects').replaceChildren(...s.effects.map((name) =>
@@ -519,7 +833,9 @@
       polledAt = Date.now();
       await refresh();
     }
-    await loadFrame();
+    if (!live) {
+      await loadFrame();
+    }
     setTimeout(poll, FRAME_MS);
   }
 
@@ -557,11 +873,11 @@
     } catch (e) { }
     showTab(TABS.some((t) => t[0] === tab) ? tab : 'light');
     setLetters(lang);
+    follow();
     poll();
-    setInterval(tickClock, 1000);
     document.addEventListener('visibilitychange', () => {
+      follow();
       refresh();
-      loadFrame();
     });
   });
 })();

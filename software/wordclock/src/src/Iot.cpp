@@ -1,5 +1,6 @@
 #include "logging.h"
 #include "Iot.h"
+#include <lwip/sockets.h>
 #include <IotWebConfESP32HTTPUpdateServer.h>
 #include "Timezones.h"
 #include "clockfaces.h"
@@ -40,6 +41,12 @@
 #define MQTT_HEARTBEAT_INTERVAL 300000
 // Smallest changes worth publishing.
 #define MQTT_RSSI_MIN_CHANGE 3
+// Live copy of the LEDs on the page: time between two frames, in ms.
+#define LIVE_FRAME_INTERVAL 40
+// A page that got nothing for this long gets an empty message, which finds
+// out whether it is still there. One that takes nothing for longer is gone.
+#define LIVE_KEEPALIVE_INTERVAL 2000
+#define LIVE_TIMEOUT 5000
 // Delay between MQTT connection attempts in ms, doubled after each failure.
 #define MQTT_RETRY_MIN_DELAY 1000
 #define MQTT_RETRY_MAX_DELAY 60000
@@ -475,6 +482,7 @@ void Iot::setup()
     web_server_.sendHeader("Cache-Control", "no-store");
     web_server_.send(HTTP_OK, "text/plain", body);
   });
+  web_server_.on("/live", HTTP_GET, [this]() { addFrameViewer_(); });
   web_server_.on("/control", HTTP_POST, [this]() { handleControl_(); });
 
   web_server_.on(UriBraces("/api/text/set/{}"), [this]() {
@@ -599,6 +607,7 @@ void Iot::loop()
   if (initialized_ && display_->getMode() != Display::Mode::BOOT)
   {
     iot_web_conf_.doLoop();
+    streamFrames_();
     wled_.loop();
 
     if (parseBooleanValue(mqtt_enabled_value_))
@@ -1266,6 +1275,100 @@ void Iot::handleState_()
   serializeJson(doc, body);
   web_server_.sendHeader("Cache-Control", "no-store");
   web_server_.send(HTTP_OK, "application/json", body);
+}
+
+void Iot::addFrameViewer_()
+{
+  if (!checkAdminOr401_())
+  {
+    return;
+  }
+  for (FrameViewer &viewer : frame_viewers_)
+  {
+    if (viewer.active)
+    {
+      continue;
+    }
+    // The web server lets go of the client after this, the copy keeps the
+    // connection open.
+    viewer.client = web_server_.client();
+    viewer.client.setNoDelay(true);
+    viewer.active = true;
+    viewer.out = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n"
+                 "Cache-Control: no-store\r\nConnection: close\r\n\r\nretry: 1000\n\n";
+    viewer.sent = 0;
+    viewer.version = frame_version_ - 1; // Send the current frame first.
+    viewer.sentMs = millis();
+    return;
+  }
+  // No room: tells the page to stop trying, it asks for /frame instead.
+  web_server_.send(204, "text/plain", "");
+}
+
+void Iot::streamFrames_()
+{
+  bool active = false;
+  for (const FrameViewer &viewer : frame_viewers_)
+  {
+    active |= viewer.active;
+  }
+  unsigned long now = millis();
+  if (!active || now - frame_ms_ < LIVE_FRAME_INTERVAL)
+  {
+    return;
+  }
+  frame_ms_ = now;
+  frame_next_ = "";
+  display_->frameHex(frame_next_);
+  if (frame_next_ != frame_)
+  {
+    std::swap(frame_, frame_next_);
+    frame_version_++;
+  }
+
+  for (FrameViewer &viewer : frame_viewers_)
+  {
+    if (!viewer.active)
+    {
+      continue;
+    }
+    if (viewer.sent >= viewer.out.length())
+    {
+      if (viewer.version != frame_version_)
+      {
+        viewer.version = frame_version_;
+        viewer.out = "data: ";
+        viewer.out += frame_;
+        viewer.out += "\n\n";
+        viewer.sent = 0;
+      }
+      else if (now - viewer.sentMs >= LIVE_KEEPALIVE_INTERVAL)
+      {
+        viewer.out = ":\n\n";
+        viewer.sent = 0;
+      }
+      else
+      {
+        continue;
+      }
+    }
+    // WiFiClient::write() can wait for seconds on a slow page and would stop
+    // the clock: send what fits now, the rest on the next rounds.
+    int sent = lwip_send(viewer.client.fd(), viewer.out.c_str() + viewer.sent,
+                         viewer.out.length() - viewer.sent, MSG_DONTWAIT);
+    if (sent > 0)
+    {
+      viewer.sent += sent;
+      viewer.sentMs = now;
+    }
+    else if ((errno != EAGAIN && errno != EWOULDBLOCK) || now - viewer.sentMs > LIVE_TIMEOUT)
+    {
+      viewer.client.stop();
+      viewer.client = WiFiClient();
+      viewer.active = false;
+      viewer.out = "";
+    }
+  }
 }
 
 void Iot::handleControl_()

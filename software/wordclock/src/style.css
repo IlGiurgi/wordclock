@@ -188,12 +188,11 @@ body.offline .link::before {
   display: grid;
   place-items: center;
   color: #182133;
-  transition: color .5s, text-shadow .5s, background .5s, box-shadow .5s;
+  transition: color .1s, text-shadow .1s, background .1s, box-shadow .1s;
 }
 
 .grid span.on {
   color: var(--px);
-  opacity: var(--a, 1);
   text-shadow: 0 0 .35em var(--px), 0 0 1.2em color-mix(in srgb, var(--px) 55%, transparent);
 }
 
@@ -357,7 +356,7 @@ body.offline .link::before {
   top: 4px;
   bottom: 4px;
   left: 4px;
-  width: calc((100% - 24px) / 5);
+  width: calc((100% - 4px - 4px * var(--n)) / var(--n));
   border-radius: 9px;
   background: var(--line2);
   transform: translateX(calc(var(--t, 0) * (100% + 4px)));
@@ -533,16 +532,22 @@ form input[type=range]:before {
   color: var(--text);
 }
 
+.fat,
 .hue {
-  --track: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
   width: 100%;
 }
 
+.hue {
+  --track: linear-gradient(90deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+}
+
+.fat::-webkit-slider-runnable-track,
 .hue::-webkit-slider-runnable-track {
   height: 12px;
   border-radius: 6px;
 }
 
+.fat::-webkit-slider-thumb,
 .hue::-webkit-slider-thumb {
   margin-top: -4px;
 }
@@ -608,6 +613,49 @@ button.wide {
   box-shadow: 0 0 0 2px var(--text);
 }
 
+/* Colors of drawings and texts. */
+.inks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+  gap: 8px;
+}
+
+.inks button {
+  height: 38px;
+  padding: 0;
+  border-radius: 8px;
+  border: 2px solid var(--void);
+  box-shadow: 0 0 0 1px var(--line2);
+}
+
+.inks button.sel {
+  box-shadow: 0 0 0 2px var(--text);
+}
+
+/* The eraser: a crossed out field. */
+.inks [data-ink="f"] {
+  background: linear-gradient(135deg, var(--slab) 47%, var(--dim) 47% 53%, var(--slab) 53%) !important;
+}
+
+/* The face as a canvas. */
+.face.drawing {
+  cursor: crosshair;
+  touch-action: none;
+  border-color: var(--c);
+}
+
+.face.drawing .grid span:not(.on) {
+  color: #2b3850;
+}
+
+.ends {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .85em;
+  color: var(--dim);
+}
+
 /* Effects: one segmented control. */
 .seg {
   display: flex;
@@ -628,6 +676,10 @@ button.wide {
 
 .seg button+button {
   border-left: 1px solid var(--line2);
+}
+
+.seg.plain button {
+  text-transform: none;
 }
 
 .seg button.sel {
@@ -917,7 +969,7 @@ form>button[type=submit] {
   }
 
   .tabs button {
-    font-size: .85em;
+    font-size: .82em;
   }
 
   form>button[type=submit] {

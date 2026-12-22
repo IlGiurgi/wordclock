@@ -130,6 +130,10 @@ private:
   // Runs a command, named after its MQTT topic without the prefix (such as
   // "light/effect/set"). Shared by MQTT and the control panel of the page.
   void handleCommand_(const String &command, const String &payload);
+  // Keeps the current HTTP client to send it the LEDs as they change.
+  void addFrameViewer_();
+  // Sends the LEDs to the pages that are open. Never waits for the network.
+  void streamFrames_();
   // Asks for the admin login of the configuration page when online, like
   // IotWebConf does for it. Returns false when the request was answered.
   bool checkAdminOr401_();
@@ -154,6 +158,23 @@ private:
   DNSServer dns_server_;
   // Configuration portal's web server.
   ImpatientWebServer web_server_;
+
+  // An open page that follows the LEDs (server-sent events on /live).
+  struct FrameViewer
+  {
+    WiFiClient client;
+    bool active = false;
+    String out;               // Message being sent.
+    size_t sent = 0;          // Bytes of it already sent.
+    uint32_t version = 0;     // Frame last put in out.
+    unsigned long sentMs = 0; // Last time the network took some data.
+  };
+  static const int MAX_FRAME_VIEWERS = 3;
+  FrameViewer frame_viewers_[MAX_FRAME_VIEWERS];
+  String frame_;
+  String frame_next_;
+  uint32_t frame_version_ = 0;
+  unsigned long frame_ms_ = 0;
   // Server for OTA firmware update.
   HTTPUpdateServer http_updater_;
   // MQTT client.
