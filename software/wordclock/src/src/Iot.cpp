@@ -39,8 +39,6 @@
 // Sensors are only published when they change, and all of them this often.
 #define MQTT_HEARTBEAT_INTERVAL 300000
 // Smallest changes worth publishing.
-// The light sensor wanders by about 100 (of 4095) with a steady light.
-#define MQTT_LDR_MIN_CHANGE 200
 #define MQTT_RSSI_MIN_CHANGE 3
 // Delay between MQTT connection attempts in ms, doubled after each failure.
 #define MQTT_RETRY_MIN_DELAY 1000
@@ -1478,7 +1476,9 @@ void Iot::publishDiagnostics_(bool all)
   }
 
   int ldr = display_->getRawSensorValue();
-  if (all || published_ldr_ < 0 || abs(ldr - published_ldr_) >= MQTT_LDR_MIN_CHANGE)
+  // Even averaged, the light sensor swings over most of its range within a
+  // minute with a steady light, so a change says nothing: heartbeat only.
+  if (all || published_ldr_ < 0)
   {
     published_ldr_ = ldr;
     mqtt_client_.publish(

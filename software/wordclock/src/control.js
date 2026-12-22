@@ -6,9 +6,13 @@
   'use strict';
 
   const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const SWATCHES = ['#ffd9a0', '#ffffff', '#ff2d2d', '#ff8a00', '#ffe100', '#2bff5a', '#00e5ff', '#1e5bff', '#a020ff', '#ff3fa4'];
   const REFRESH_MS = 5000;
   let state = null;
   let nightDirty = false;
+  // Clock time of the last state, in seconds of the day, and when it came.
+  let clockSeconds = null;
+  let clockAt = 0;
 
   // Tiny element builder: h('div', {class: 'x', onclick: f}, child, ...).
   function h(tag, attrs, ...children) {
@@ -111,17 +115,46 @@
     return h('fieldset', { id: id, class: 'ctl' }, h('legend', {}, title), children);
   }
 
+  // The page glows in the color of the letters, grey when the clock is off.
+  function setGlow(hex, on) {
+    document.documentElement.style.setProperty('--glow', on ? hex : '#3a3f4a');
+    document.body.classList.toggle('dark', !on);
+    document.querySelector('.logoContainer').style.backgroundColor = on ? hex : '#333';
+    document.querySelectorAll('.swatch').forEach((el) => el.classList.toggle('sel', el.dataset.hex === hex));
+  }
+
+  // Time of the clock, moved on every second between two states.
+  function tickClock() {
+    if (clockSeconds === null) {
+      return;
+    }
+    const t = Math.floor(clockSeconds + (Date.now() - clockAt) / 1000) % 86400;
+    const two = (n) => String(n).padStart(2, '0');
+    $('ctlTime').replaceChildren(
+      two(Math.floor(t / 3600)), h('span', { class: 'colon' }, ':'), two(Math.floor(t / 60) % 60),
+      h('small', {}, two(t % 60)));
+  }
+
   function buildPanel() {
     const sendColor = throttled((hex) => send('light/color/set', hexToRgb(hex), true), 150);
+    const pickColor = (hex) => {
+      $('ctlColor').value = hex;
+      setGlow(hex, true);
+      sendColor(hex);
+    };
 
     const control = section('ctlLight', 'Light',
-      h('div', { class: 'status' },
-        h('span', { id: 'ctlTime', class: 'time' }),
-        badge('ctlMode')),
-      toggle('ctlOn', 'Display on', (on) => send('light/switch/set', on ? 'ON' : 'OFF')),
+      h('div', { class: 'hero' },
+        h('div', { class: 'clock' },
+          h('div', { id: 'ctlTime', class: 'time' }, '--:--'),
+          badge('ctlMode')),
+        h('label', { class: 'power', title: 'Display on/off' },
+          h('input', { type: 'checkbox', id: 'ctlOn', onchange: (e) => send('light/switch/set', e.target.checked ? 'ON' : 'OFF') }),
+          h('span', {}))),
       h('div', { class: 'row' },
-        h('span', {}, 'Current color'),
-        h('input', { type: 'color', id: 'ctlColor', oninput: (e) => sendColor(e.target.value) })),
+        h('div', { class: 'swatches' }, SWATCHES.map((hex) =>
+          h('button', { type: 'button', class: 'swatch', 'data-hex': hex, style: 'background:' + hex, title: hex, onclick: () => pickColor(hex) }))),
+        h('input', { type: 'color', id: 'ctlColor', title: 'Any color', oninput: (e) => pickColor(e.target.value) })),
       h('p', { class: 'hint' }, 'Kept until the form below is saved again.'),
       h('div', { class: 'row' },
         h('span', {}, 'Effect'),
@@ -190,14 +223,14 @@
       h('div', { id: 'ctlDiscoveryRow' },
         toggle('ctlDiscovery', 'Home Assistant discovery', (on) => send('discovery/set', on ? 'ON' : 'OFF'))));
 
-    const diag = section('ctlDiag', 'Diagnostics', h('dl', { id: 'ctlDiagList' }));
+    const diag = section('ctlDiag', 'Diagnostics', h('div', { id: 'ctlDiagList', class: 'tiles' }));
 
     const log = section('ctlLog', 'Event log',
-      h('pre', { id: 'ctlLogText' }, '…'),
+      h('pre', { id: 'ctlLogText' }, '\u2026'),
       h('button', { type: 'button', class: 'small ghost', onclick: loadLog }, 'Reload'));
 
     return h('section', { id: 'ctl' },
-      h('div', { class: 'ctlHead' }, h('h1', { id: 'ctlName' }, 'WordClock')),
+      h('div', { class: 'ctlHead' }, h('span', { class: 'live' }), h('h1', { id: 'ctlName' }, 'WordClock')),
       control, night, leds, diag, log,
       h('h2', { class: 'formTitle' }, 'Settings'),
       h('div', { id: 'ctlToast', class: 'toast' }));
@@ -242,17 +275,30 @@
     state = s;
 
     $('ctlName').textContent = s.name;
-    $('ctlTime').textContent = s.time.substring(11, 16);
+    const hms = s.time.substring(11, 19).split(':').map(Number);
+    clockSeconds = hms[0] * 3600 + hms[1] * 60 + (hms[2] || 0);
+    clockAt = Date.now();
+    tickClock();
     $('ctlMode').textContent = s.on ? s.mode : 'off';
     $('ctlMode').classList.toggle('on', s.on);
     $('ctlOn').checked = s.on;
-    setValue('ctlColor', s.color.toLowerCase());
-    document.querySelector('.logoContainer').style.backgroundColor = s.on ? s.color : '#333';
+    const color = s.color.toLowerCase();
+    setValue('ctlColor', color);
+    setGlow(color, s.on);
 
     if (first) {
       $('ctlEffect').replaceChildren(...s.effects.map((name) => h('option', { value: name }, name)));
       $('ctlAnimations').replaceChildren(...s.animations.map((name) =>
-        h('button', { type: 'button', class: 'chip', onclick: () => send('light/animation/set', name) }, name)));
+        h('button', {
+          type: 'button', class: 'chip',
+          onclick: (e) => {
+            const chip = e.currentTarget;
+            chip.classList.remove('fired');
+            void chip.offsetWidth; // Restarts the animation.
+            chip.classList.add('fired');
+            send('light/animation/set', name);
+          },
+        }, name)));
       $('ctlLimit').min = s.limit_min;
       $('ctlLimit').max = s.limit_max;
     }
@@ -277,21 +323,54 @@
     $('ctlDiscovery').checked = s.discovery;
 
     const rssi = s.rssi;
-    const signal = rssi >= -60 ? 'good' : rssi >= -72 ? 'fair' : 'weak';
-    const items = [
-      ['Firmware', s.version],
-      ['Clock time', s.time + (s.ntp ? (s.ntp_synced ? ' (NTP)' : ' (waiting for NTP)') : ' (manual)')],
-      ['Uptime', duration(s.uptime)],
-      ['Last reset', s.reset],
-      ['WiFi', s.ssid + ', ' + rssi + ' dBm (' + signal + ')'],
-      ['IP / MAC', s.ip + ' / ' + s.mac],
+    const level = rssi >= -60 ? 4 : rssi >= -67 ? 3 : rssi >= -75 ? 2 : 1;
+    const signal = ['', 'weak', 'fair', 'good', 'good'][level];
+    // About 320 KB of RAM is left for the heap on an ESP32 after boot.
+    const heapShare = Math.min(100, Math.round(s.heap / 3276.8));
+    renderTiles([
+      ['Firmware', s.version, null, true],
+      ['Uptime', duration(s.uptime), 'reset: ' + s.reset.toLowerCase()],
+      ['Clock', s.ntp ? (s.ntp_synced ? 'NTP synced' : 'waiting for NTP') : 'manual'],
+      ['WiFi', [rssi + ' dBm', h('span', { class: 'bars' },
+        [1, 2, 3, 4].map((n) => h('s', { class: n <= level ? 'on' : '', style: 'height:' + n * 3 + 'px' })))], signal + ' \u00b7 ' + s.ssid],
       ['MQTT', s.mqtt ? (s.mqtt_connected ? 'connected' : 'disconnected') : 'disabled'],
-      ['Free memory', Math.round(s.heap / 1024) + ' KB (lowest ' + Math.round(s.heap_min / 1024) + ' KB)'],
-      ['Temperature', s.temperature != null ? s.temperature.toFixed(1) + ' °C (RTC chip)' : 'n/a'],
-      ['Light sensor', s.ldr],
-      ['LED limit', s.limit + ' mA'],
-    ];
-    $('ctlDiagList').replaceChildren(...items.flatMap(([k, v]) => [h('dt', {}, k), h('dd', {}, String(v))]));
+      ['Memory', Math.round(s.heap / 1024) + ' KB free', 'lowest ' + Math.round(s.heap_min / 1024) + ' KB', false, heapShare],
+      ['Temperature', s.temperature != null ? s.temperature.toFixed(1) + ' \u00b0C' : 'n/a', 'RTC chip'],
+      ['Light sensor', s.ldr, 'of 4095'],
+      ['LED limit', s.limit + ' mA', null, false, Math.round((s.limit - s.limit_min) * 100 / (s.limit_max - s.limit_min))],
+      ['IP / MAC', s.ip, s.mac, true],
+    ]);
+  }
+
+  // Diagnostics tiles: [title, value, note, wide, meter %]. A value that
+  // changes flashes briefly.
+  function renderTiles(items) {
+    const list = $('ctlDiagList');
+    items.forEach(([title, value, note, wide, meter], i) => {
+      let tile = list.children[i];
+      if (!tile) {
+        tile = list.appendChild(h('div', { class: 'tile' + (wide ? ' wide' : '') },
+          h('b', {}, title), h('div', {}), h('i', {}),
+          meter != null ? h('div', { class: 'meter' }, h('s', {})) : null));
+      }
+      const valueEl = tile.children[1];
+      const text = Array.isArray(value) ? value[0] : String(value);
+      if (valueEl.dataset.v !== text) {
+        // Uptime and the noisy light sensor change all the time.
+        if (valueEl.dataset.v !== undefined && i !== 1 && title !== 'Light sensor') {
+          tile.classList.remove('tick');
+          void tile.offsetWidth; // Restarts the animation.
+          tile.classList.add('tick');
+        }
+        valueEl.dataset.v = text;
+      }
+      valueEl.replaceChildren(...[].concat(value));
+      tile.children[2].textContent = note || '';
+      tile.children[2].hidden = !note;
+      if (meter != null) {
+        tile.querySelector('.meter s').style.width = Math.max(0, meter) + '%';
+      }
+    });
   }
 
   async function refresh() {
@@ -315,7 +394,9 @@
     try {
       collapsed = JSON.parse(localStorage.getItem('wcCollapsed') || '[]');
     } catch (e) { }
-    document.querySelectorAll('fieldset[id]').forEach((fs) => {
+    document.querySelectorAll('fieldset[id]').forEach((fs, i) => {
+      // Cards come in one after the other.
+      fs.style.setProperty('--i', Math.min(i, 8));
       const legend = fs.querySelector(':scope > legend');
       if (!legend) {
         return;
@@ -323,7 +404,7 @@
       fs.classList.add('fold');
       fs.classList.toggle('collapsed', collapsed.includes(fs.id));
       legend.addEventListener('click', () => {
-        fs.classList.toggle('collapsed');
+        fs.classList.toggle('opened', fs.classList.toggle('collapsed') === false);
         const ids = Array.from(document.querySelectorAll('fieldset.collapsed')).map((f) => f.id);
         try {
           localStorage.setItem('wcCollapsed', JSON.stringify(ids));
@@ -347,6 +428,7 @@
     makeCollapsible();
     refresh().then(loadLog);
     setInterval(refresh, REFRESH_MS);
+    setInterval(tickClock, 1000);
     document.addEventListener('visibilitychange', refresh);
   });
 })();
