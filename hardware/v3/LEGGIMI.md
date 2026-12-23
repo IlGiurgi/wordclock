@@ -45,8 +45,7 @@ La stessa presa serve per programmare la scheda dal PC. Limite LED consigliato: 
 Non collegare la scheda a una porta USB del PC con i LED al massimo: il PC non dà abbastanza corrente.
 
 ## Prezzi letti il 23/12/2026 (nessun ordine fatto)
-- Scheda, JLCPCB, spedizione esclusa: 151,15 $ con 2 schede montate e 3 nude. Impostazioni: 1,2 mm, HASL, montaggio Standard,
-  "Different Design" 2 (scheda e mini schede). Di questi, 29,81 $ sono il supplemento per le mini schede.
+- Scheda, JLCPCB, spedizione esclusa: 122,77 $ con 2 schede montate e 3 nude (1,2 mm, HASL, montaggio Standard).
 - Lastra, JLCCNC: alluminio 5052 con verniciatura a polvere; il prezzo lo fanno a mano in 2-4 ore dopo l'invio della richiesta.
 
 ## Lastra

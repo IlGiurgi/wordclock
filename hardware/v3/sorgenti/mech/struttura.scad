@@ -26,9 +26,9 @@ module pareti() difference() {
 }
 module model() {
   linear_extrude(SKIN) sagoma(0.8);            // il bianco resta rientrato: di lato si vede solo nero
-  translate([0, 0, SKIN]) difference() {
-    linear_extrude(DEPTH) pareti();
-    translate([-40, -102, DEPTH - 3.8]) cube([76, 3.5, 5]);      // sotto la griglia: posto per l'ESP32 e il regolatore
+  translate([0, 0, SKIN - 0.1]) difference() {
+    linear_extrude(DEPTH + 0.1) pareti();
+    translate([-40, -102, DEPTH - 3.7]) cube([76, 3.5, 5]);      // sotto la griglia: posto per l'ESP32 e il regolatore
   }
   translate([0, 0, SKIN]) linear_extrude(TOT - SKIN) difference() { sagoma(); sagoma(BORDO); }
   // sensore di luce: camera chiusa ai lati, illuminata dalla fessura nel bordo sotto; il sensore guarda il fondo bianco
