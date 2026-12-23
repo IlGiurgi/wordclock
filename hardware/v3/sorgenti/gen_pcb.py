@@ -4,7 +4,7 @@ import pcbnew, math, sys, os
 from pcbnew import VECTOR2I, FromMM as MM, ToMM
 
 FPL = "/usr/share/kicad/footprints/"
-X0, Y0, W, H = 13.6, 7.6, 236.4, 246.0      # bordi della scheda: 222,8 x 238,4 mm
+X0, Y0, W, H = 0.0, -10.0, 250.0, 246.0      # bordi della scheda: 250 x 256 mm
 CUTX, CUTY = 167.2, 231.5     # angolo in basso a destra tolto: li' passa lo spinotto USB-C
 PITCH = 20.0
 GX0, GY0 = 25.0, 25.0           # centro LED colonna 0 / riga 0
@@ -63,7 +63,7 @@ def gnd_via_to(x, y, px, py):
 
 # ---------------- LED ----------------
 # Il firmware per esp32dev usa LightSensorPosition::Bottom (clockfaces.h, wordclock.cpp):
-#  - angoli: 4 mini schede staccabili col LED, in fondo alla catena: basso-sx, alto-sx, alto-dx, basso-dx (J7..J10)
+#  - angoli: in fondo alla catena: basso-sx, alto-sx, alto-dx, basso-dx
 #  - griglia: ColumnMajorAlternating270Layout  ->  parte dalla riga in basso, da sinistra, a serpentina
 # Cioe' esattamente la disposizione "Top" ruotata di 180 gradi attorno al centro delle lettere.
 leds = []   # (x, y, rot)
@@ -76,6 +76,9 @@ CX, CY = GX0 + 5 * PITCH, GY0 + 4.5 * PITCH
 for (x, y, r) in top:
     leds.append((2 * CX - x, 2 * CY - y, (r + 180) % 360))
 
+NG = len(leds)          # LED delle lettere
+leds += [(4, 236, 0), (4, -6, 180), (246, -6, 180), (246, 236, 0)]     # puntini dei minuti, a 121 mm dal centro
+VIA = [(8.2, 237.65), (3.3, -7.65), (241.8, -7.65), (248.45, 239.4)]   # vie di massa degli angoli
 ledfp = []
 for k, (x, y, r) in enumerate(leds):
     n = k + 1
@@ -86,7 +89,8 @@ for k, (x, y, r) in enumerate(leds):
     ledfp.append(fp)
     # via di massa accanto a VSS
     dx, dy = rot(4.2, 1.65, r); px, py = padxy(fp, 3)
-    gnd_via_to(x + dx, y + dy, px, py)
+    vx, vy = (x + dx, y + dy) if k < NG else VIA[k - NG]
+    gnd_via_to(vx, vy, px, py)
     # condensatore 100 nF
     cx, cy = rot(0, -4.3, r)
     c = place("Capacitor_SMD", "C_0603_1608Metric", f"C{100+n}", x + cx, y + cy, r, value="100nF")
@@ -95,7 +99,7 @@ for k, (x, y, r) in enumerate(leds):
     gnd_via_to(x + vx, y + vy, px, py)
 
 # tracce dati della griglia (indici 0..109)
-for k in range(len(leds) - 1):
+for k in range(NG - 1):
     a, bfp = ledfp[k], ledfp[k + 1]
     (x1, y1), (x2, y2) = padxy(a, 2), padxy(bfp, 4)
     n = f"D{k+1}"
@@ -122,40 +126,19 @@ def gnd_out(fp, num, d=1.5):
     vx, vy = px - cx, py - cy; L = math.hypot(vx, vy) or 1
     gnd_via_to(px + vx / L * d, py + vy / L * d, px, py)
 
-# ---------------- angoli dei minuti ----------------
-# Quattro presine JST-SH: 1 GND, 2 +5V, 3 dati verso il LED, 4 dati di ritorno. Cavetti Qwiic / STEMMA QT da 10 cm.
-# Sono in fondo alla catena: se un cavetto si stacca, lettere e ore funzionano lo stesso.
-def presa(ref, x, y, r, names, value="SM04B-SRSS-TB"):
-    fp = place("Connector_JST", "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal", ref, x, y, r, value=value)
-    for k, nm in enumerate(names): setnet(fp, k + 1, nm)
-    pad(fp, 2).SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
-    return fp
-N = len(leds)
-def MT(fp, c, j, g, v, di, do):      # tracce di una mini scheda
-    p1, p2, p3, p4 = (padxy(fp, t) for t in (1, 2, 3, 4)); j1, j3, j4 = (padxy(j, t) for t in (1, 3, 4))
-    cx = (p1[0] + p4[0]) / 2
-    track([p4, (j3[0] - 1.65 - (j3[1] - p4[1]), p4[1]), (j3[0] - 1.65, j3[1]), j3], di, 0.25)
-    track([p2, (cx - 0.6, p2[1]), (cx, p2[1] - 0.6), (cx, p1[1] - 1.4), (j4[0] - 0.95, p1[1] - 1.4), j4], do, 0.25)
-    for x in (cx - 1.2, cx + 1.2): via(x, p1[1] + 1.6, v)       # i 5 V passano sotto la traccia dati
-    track([(cx - 1.2, p1[1] + 1.6), (cx + 1.2, p1[1] + 1.6)], v, 0.5, layer=pcbnew.B_Cu)
-    via(p3[0], p3[1] + 1.7, g); track([p3, (p3[0], p3[1] + 1.7)], g, 0.4)
-    c2 = padxy(c, 2); via(c2[0] + 1.5, c2[1], g); track([c2, (c2[0] + 1.5, c2[1])], g, 0.4)
-    via(j1[0] - 1.6, j1[1] + 0.4, g); track([j1, (j1[0] - 1.6, j1[1] + 0.4)], g, 0.4)
-J7 = presa("J7", 16.9, 222, 270, ["GND", "+5V", f"D{N}", f"D{N+1}"])       # basso a sinistra
-J8 = presa("J8", 22, 10.9, 180, ["GND", "+5V", f"D{N+1}", f"D{N+2}"])      # alto a sinistra
-J9 = presa("J9", 228, 10.9, 180, ["GND", "+5V", f"D{N+2}", f"D{N+3}"])     # alto a destra
-J10 = presa("J10", 233.1, 222, 90, ["GND", "+5V", f"D{N+3}", f"D{N+4}"])   # basso a destra
-for fp, dx, dy in ((J7, 1.9, 0), (J8, 0, 1.9), (J9, 0, 1.9), (J10, -1.9, 0)):
-    px, py = padxy(fp, 1); gnd_via_to(px + dx, py + dy, px, py)
-TW = 0.25
-q = padxy(ledfp[-1], 2); p3 = padxy(J7, 3)
-track([q, (16.3, q[1]), (16.3, 215.7), (17.1, 216.5), (17.1, p3[1]), p3], f"D{N}", TW)
-p4, p3 = padxy(J7, 4), padxy(J8, 3)
-track([p4, (16.35, p4[1]), (16.35, 217.8), (15.3, 216.75), (15.3, 14.2), (p3[0], 14.2), p3], f"D{N+1}", TW)
-p4, p3 = padxy(J8, 4), padxy(J9, 3)
-track([p4, (p4[0], 11.2), (26, 11.2), (26, 14.2), (p3[0], 14.2), p3], f"D{N+2}", TW)
-p4, p3 = padxy(J9, 4), padxy(J10, 3)
-track([p4, (p4[0], 11.2), (232.5, 11.2), (234.7, 13.4), (234.7, 215.8), (233, 217.5), (233, p3[1]), p3], f"D{N+3}", TW)
+# ---------------- tracce dati dei puntini, lungo i bordi ----------------
+def Q(k, n): return padxy(ledfp[NG + k], n)
+q, t = padxy(ledfp[NG - 1], 2), Q(0, 4)
+track([q, (13, q[1]), (13, t[1]), t], f"D{NG}")
+def sotto(k, s):       # l'uscita passa sotto il LED; i 5 V la scavalcano sul retro
+    x, y, _ = leds[NG + k]; a = Q(k, 2)
+    for dx in (-1.2, 1.2): via(x + dx, y, "+5V")
+    track([(x - 1.2, y), (x + 1.2, y)], "+5V", 0.5, layer=pcbnew.B_Cu)
+    return [a, (x, a[1]), (x, y - 3.05 * s), (a[0], y - 3.05 * s)]
+track(sotto(0, 1) + [Q(1, 4)], f"D{NG+1}", 0.25)
+t = Q(2, 4)
+track([Q(1, 2), (238, Q(1, 2)[1]), (241.3, t[1]), t], f"D{NG+2}")
+track(sotto(2, -1) + [Q(3, 4)], f"D{NG+3}", 0.25)
 
 # ---------------- ESP32-S3 saldato, attacco antenna verso il basso ----------------
 EX, EY = 98.0, 233.25
@@ -279,7 +262,6 @@ for fp, title, names, dy in ((J3, "MICROFONO INMP441", ["3V3", "GND", "SCK", "WS
     label(title, (padxy(fp, 1)[0] + x) / 2, y + dy * 1.75, 1.0)
 label("I2C / QWIIC 3V3", 138.5, 236.5); label("USB-C 5V 3A", 158, 231.5)
 label("WordClock 2  v3  ESP32-S3", 125, 213.5, 1.5)
-for t, x, y, an in (("LED ANGOLO 5V", 27, 222, 90), ("LED ANGOLO 5V", 36, 11, 0), ("LED ANGOLO 5V", 214, 11, 0), ("LED ANGOLO 5V", 226, 222, 90)): label(t, x, y, 1.0, an)
 label("GND", 135.6, 238.6, 0.8, 90, pcbnew.F_SilkS)
 
 for i, (x, y) in enumerate([(35, 35), (215, 35), (35, 195), (215, 195), (115, 115)]):
@@ -289,17 +271,12 @@ for fp in (J1, C3, U4, C8):
         if p.GetNetname() == "+5V": p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 # ---------------- bordo e zone ----------------
-# Quattro mini schede (15 x 12,5 mm) nell'angolo che va comunque tolto per lo spinotto USB-C: si staccano a mano.
-MINI = [169.2 + 17 * k for k in range(4)]; MW, MY = 15.0, 233.5
-def linea(pts):
-    for p, q in zip(pts, pts[1:]):
-        e = pcbnew.PCB_SHAPE(b); e.SetShape(pcbnew.SHAPE_T_SEGMENT); e.SetStart(P(*p)); e.SetEnd(P(*q))
-        e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(MM(0.1)); b.Add(e)
-bordo = [(CUTX, H), (X0, H), (X0, Y0), (W, Y0), (W, CUTY)]
-for mx in reversed(MINI):
-    t0, t1 = mx + MW / 2 - 2, mx + MW / 2 + 2      # linguetta da 4 mm con i forellini
-    bordo += [(t1, CUTY), (t1, MY), (mx + MW, MY), (mx + MW, H), (mx, H), (mx, MY), (t0, MY), (t0, CUTY)]
-linea(bordo + [(CUTX, CUTY), (CUTX, H)])
+# finestra in basso a destra per lo spinotto USB-C; resta la linguetta che porta il LED dell'angolo
+FX = 236.0
+OUT = [(X0, Y0), (W, Y0), (W, H), (FX, H), (FX, CUTY), (CUTX, CUTY), (CUTX, H), (X0, H)]
+for p, q in zip(OUT, OUT[1:] + OUT[:1]):
+    e = pcbnew.PCB_SHAPE(b); e.SetShape(pcbnew.SHAPE_T_SEGMENT); e.SetStart(P(*p)); e.SetEnd(P(*q))
+    e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(MM(0.1)); b.Add(e)
 
 def zone(layer, n, pts, prio=0, keepout=False):
     z = pcbnew.ZONE(b)
@@ -316,29 +293,9 @@ def zone(layer, n, pts, prio=0, keepout=False):
     for x, y in pts: ol.Append(MM(x), MM(y))
     b.Add(z); return z
 m = 0.5
-AREA = [(X0 + m, Y0 + m), (W - m, Y0 + m), (W - m, CUTY - m), (CUTX - m, CUTY - m), (CUTX - m, H - m), (X0 + m, H - m)]
+AREA = [(X0 + m, Y0 + m), (W - m, Y0 + m), (W - m, H - m), (X0 + m, H - m)]
 zone(pcbnew.F_Cu, "+5V", AREA)
 zone(pcbnew.B_Cu, "GND", AREA)
-for k, mx in enumerate(MINI):
-    n = N + 1 + k; g, v, di, do = (f"M{k+1}_{t}" for t in ("GND", "5V", "IN", "OUT"))     # reti proprie: niente rame nelle linguette
-    lx, ly = mx + 4.2, (MY + H) / 2 + 0.6
-    fp = place("LED_SMD", "LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm", f"LED{n}", lx, ly, 0, value="XL-5050RGBC-2812B")
-    for a, nm in ((1, v), (2, do), (3, g), (4, di)): setnet(fp, a, nm)
-    c = place("Capacitor_SMD", "C_0603_1608Metric", f"C{100+n}", lx, ly - 4.3, 0, value="100nF")
-    setnet(c, 1, v); setnet(c, 2, g)
-    j = presa(f"J{11+k}", mx + MW - 3.3, (MY + H) / 2, 90, [g, v, di, do])
-    print("mini", k + 1, {t: padxy(j, t) for t in (1, 2, 3, 4)}, {t: padxy(fp, t) for t in (1, 2, 3, 4)}, padxy(c, 1), padxy(c, 2))
-    MT(fp, c, j, g, v, di, do)
-    R = [(mx + m, MY + m), (mx + MW - m, MY + m), (mx + MW - m, H - m), (mx + m, H - m)]
-    zone(pcbnew.F_Cu, v, R, 2); zone(pcbnew.B_Cu, g, R, 2)
-    label(f"{'ABCD'[k]}", mx + 4, ly, 2.0)
-    for i in range(5):
-        h = pcbnew.FOOTPRINT(b); h.SetReference(f"H{10+k}{i}"); h.Reference().SetVisible(False); h.Value().SetVisible(False)
-        h.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
-        pd = pcbnew.PAD(h); pd.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); pd.SetShape(pcbnew.PAD_SHAPE_CIRCLE)
-        pd.SetSize(VECTOR2I(MM(0.5), MM(0.5))); pd.SetDrillSize(VECTOR2I(MM(0.5), MM(0.5))); pd.SetLayerSet(pd.UnplatedHoleMask())
-        h.Add(pd); b.Add(h); h.SetPosition(P(mx + MW / 2 + (i - 2) * 0.8, CUTY + 0.25))
-
 ds.m_TrackMinWidth = MM(0.2)
 ds.SetCustomTrackWidth(MM(0.3))
 pcbnew.SaveBoard(sys.argv[1], b)
