@@ -17,7 +17,8 @@ Niente saldature, niente pila, un solo cavo USB-C dietro.
 - ESP32-S3-WROOM-1U-N8R2 saldato. È la versione con attacco per **antenna esterna**: serve un'antenna WiFi 2,4 GHz adesiva
   con connettore IPEX/U.FL (circa 0,50 $), da incollare all'interno del fondo in compensato, lontano dalla lastra.
   La lastra di metallo davanti disturberebbe un'antenna sulla scheda.
-- Sensore di luce digitale LTR-303 dietro il puntino in basso al centro.
+- Sensore di luce digitale LTR-303: sulla lastra non c'è nessun foro, riceve luce da una fessura nel bordo inferiore della struttura.
+  Da provare: se la luce non basta, si regola la luminosità per orario o da Home Assistant.
 - L'ora arriva da internet (NTP): non ci sono orologio DS3231 e pila.
 
 | Funzione | GPIO |
@@ -39,7 +40,9 @@ La stessa presa serve per programmare la scheda dal PC. Limite LED consigliato: 
 Non collegare la scheda a una porta USB del PC con i LED al massimo: il PC non dà abbastanza corrente.
 
 ## Lastra
-- Alluminio 1 mm, 320 x 320 mm, una piega a 90° in alto verso il retro (bordo da 16 mm), raggio interno 1 mm.
+- Alluminio 1 mm, 320 x 320 mm, una piega a 90° in alto verso il retro (bordo da 16 mm, largo 298 mm), raggio interno 1 mm.
+  Ai lati della piega due taglietti da 1 x 3 mm.
+- Lettere: font D-DIN-PRO Bold (licenza libera OFL, in `sorgenti/mech/font`), stile DIN come i QLOCKTWO.
 - Verniciatura a polvere o anodizzazione, nero opaco. Le parti interne di A, B, D, O, P, Q, R sono tenute da ponticelli.
 - Due fori da 3,4 mm sulla piega. Due quadratini di velcro sottile in basso la tengono ferma.
 

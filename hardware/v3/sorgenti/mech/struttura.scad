@@ -28,7 +28,11 @@ module model() {
   linear_extrude(SKIN) sagoma(0.8);            // il bianco resta rientrato: di lato si vede solo nero
   translate([0, 0, SKIN]) linear_extrude(DEPTH) pareti();
   translate([0, 0, SKIN]) linear_extrude(TOT - SKIN) difference() { sagoma(); sagoma(BORDO); }
-  translate([LUX[0], LUX[1], SKIN]) linear_extrude(DEPTH - 1.4) difference() { circle(d = 7.4); circle(d = 5); }
+  // sensore di luce: camera chiusa ai lati, illuminata dalla fessura nel bordo sotto; il sensore guarda il fondo bianco
+  translate([LUX[0], 0, SKIN]) linear_extrude(DEPTH - 1.4) difference() {
+    translate([-5.7, -L]) square([11.4, L + LUX[1] + 3.7]);
+    translate([-4.5, -L - 1]) square([9, L + LUX[1] + 3.5]);
+  }
   for (p = PIL) translate([p[0], p[1], 0]) difference() {
     linear_extrude(TOT - FONDO) union() {
       circle(d = 9);
@@ -43,6 +47,7 @@ module model() {
 }
 difference() {
   mirror([1, 0, 0]) model();
+  translate([LUX[0] - 4.5, -L - 1, 2]) cube([9, 4, 8]);        // fessura per la luce
   mirror([1, 0, 0]) for (k = [-6:4:6]) translate([MIC + k, -L + 5, 17]) rotate([90, 0, 0]) cylinder(d = 1.5, h = 10);
   mirror([1, 0, 0]) for (x = VITI) translate([x, TOP + 1, VZ]) rotate([90, 0, 0]) cylinder(d = 2.6, h = 13);
 }
