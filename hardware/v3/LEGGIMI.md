@@ -1,7 +1,6 @@
 # WordClock 2 — hardware v3
 
 Quattro pezzi e 11 viti: lastra di alluminio, struttura stampata in 3D, scheda già montata, fondo in compensato.
-In più 4 mini schede LED per i puntini dei minuti, che arrivano attaccate alla scheda, e 4 cavetti già pronti.
 Niente saldature, niente pila, un solo cavo USB-C dietro.
 
 ## Cartelle
@@ -10,18 +9,16 @@ Niente saldature, niente pila, un solo cavo USB-C dietro.
   (livello TAGLIO e livello PIEGA), `fondo_compensato.dxf` per il fondo (disegno visto da dietro).
 - `stampa3d/struttura.stl`: griglia, bordi e colonnine in un pezzo solo.
 - `kicad/`: la scheda (KiCad 7 o successivo) e l'esito dei controlli.
-- `video/`: montaggio animato (55 secondi).
+- `video/`: montaggio animato (49 secondi).
 - `sorgenti/`: script che generano tutto. `immagini/`: viste del risultato.
 
 ## Scheda
-- 223 x 238 mm, 2 strati, **spessore 1,2 mm**, rame 1 oz. Tutti i componenti sul davanti (un lato solo). Su JLCPCB va scelto il
+- 250 x 250 mm, 2 strati, **spessore 1,2 mm**, rame 1 oz. Tutti i componenti sul davanti (un lato solo). Su JLCPCB va scelto il
   montaggio **"Standard"**: i LED e l'ESP32 non sono ammessi in quello "Economic".
 - 114 LED WS2812B compatibili (XL-5050RGBC-2812B), prima le 110 lettere, nell'ordine di oggi, poi i 4 puntini
-  (basso a sinistra, alto a sinistra, alto a destra, basso a destra guardando l'orologio). Se un cavetto si stacca, le lettere funzionano lo stesso.
-- I 4 puntini stanno a 19 mm dai bordi della lastra, in proporzione come sui QLOCKTWO. I loro LED sono su 4 mini schede da 15 x 12,5 mm
-  (A, B, C, D, tutte uguali) attaccate alla scheda in basso a destra: si staccano piegando la linguetta con i forellini.
-- Cavetti: 4 da circa 10 cm, tipo **Qwiic / STEMMA QT** (JST-SH, 4 poli, passo 1 mm, collegamento diritto 1-1), da comprare a parte.
-  Le presine J7-J10 danno 5 V: **non collegarci sensori I2C**, quelli vanno solo su J2 (3,3 V).
+  (basso a sinistra, alto a sinistra, alto a destra, basso a destra guardando l'orologio).
+- I 4 puntini stanno a 121 mm dal centro, cioè a 39 mm dai bordi della lastra. Più fuori di così i LED non ci stanno
+  su una scheda larga 250 mm, e oltre quella misura JLCPCB aggiunge un supplemento.
 - ESP32-S3-WROOM-1U-N8R2 saldato. È la versione con attacco per **antenna esterna**: serve un'antenna WiFi 2,4 GHz adesiva
   con connettore IPEX/U.FL (circa 0,50 $), da incollare all'interno del fondo in compensato, lontano dalla lastra.
   La lastra di metallo davanti disturberebbe un'antenna sulla scheda.
@@ -64,10 +61,8 @@ Non collegare la scheda a una porta USB del PC con i LED al massimo: il PC non d
 - Primi 0,6 mm (3 strati) in PLA **bianco** (diffusore), poi pausa e tutto il resto in PLA **nero**.
 
 ## Montaggio
-1. Stacca le 4 mini schede e carteggia il residuo. Mettile nelle sedi negli angoli con il LED verso il foro, con un cavetto ciascuna
-   e una goccia di colla a caldo sul bordo.
-2. Collega i 4 cavetti alle presine negli angoli della scheda, poi appoggiala dietro la struttura con i LED verso i pozzetti:
-   5 viti autofilettanti per plastica M3 x 8. Aggancia l'antenna all'ESP32 e incollala sul lato interno del fondo.
+1. Appoggia la scheda dietro la struttura, con i LED verso i pozzetti: 5 viti autofilettanti per plastica M3 x 8.
+2. Aggancia il cavetto dell'antenna all'ESP32 e incolla l'antenna sul lato interno del fondo.
 3. Metti il fondo dentro i bordi: 4 viti M3 x 10.
 4. Aggancia la lastra dall'alto: 2 viti nere M3 x 8 sulla piega, velcro in basso.
 5. Infila il cavo USB-C dietro e appendi con le due asole.

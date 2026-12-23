@@ -41,7 +41,7 @@ d = ezdxf.new(units=4); m = d.modelspace()
 m.add_lwpolyline([(-147.8, -147.8), (147.8, -147.8), (147.8, 156.5), (-147.8, 156.5)], close=True)
 for x in (-134, 134):
     for y in (-100, 120): m.add_circle((x, y), 1.7)
-m.add_lwpolyline([(-126, -136), (-44, -136), (-44, -112), (-126, -112)], close=True)     # presa USB-C
+m.add_lwpolyline([(-126, -130), (-44, -130), (-44, -106), (-126, -106)], close=True)     # presa USB-C
 for x in (-80, 80):                                                                    # asole per appendere
     m.add_circle((x, 132), 4.5); m.add_lwpolyline([(x-2.2, 132), (x+2.2, 132), (x+2.2, 144), (x-2.2, 144)], close=True)
 d.saveas(dest + "/fondo_compensato.dxf")

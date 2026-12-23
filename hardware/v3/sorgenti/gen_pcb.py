@@ -4,8 +4,8 @@ import pcbnew, math, sys, os
 from pcbnew import VECTOR2I, FromMM as MM, ToMM
 
 FPL = "/usr/share/kicad/footprints/"
-X0, Y0, W, H = 0.0, -10.0, 250.0, 246.0      # bordi della scheda: 250 x 256 mm
-CUTX, CUTY = 167.2, 231.5     # angolo in basso a destra tolto: li' passa lo spinotto USB-C
+X0, Y0, W, H = 0.0, -10.0, 250.0, 240.0      # bordi della scheda: 250 x 250 mm (oltre, JLCPCB aggiunge un supplemento)
+CUTX, CUTY = 167.2, 225.5     # angolo in basso a destra tolto: li' passa lo spinotto USB-C
 PITCH = 20.0
 GX0, GY0 = 25.0, 25.0           # centro LED colonna 0 / riga 0
 COLS, ROWS = 11, 10
@@ -19,7 +19,8 @@ def net(name):
         n = pcbnew.NETINFO_ITEM(b, name); b.Add(n); nets[name] = n
     return nets[name]
 
-def P(x, y): return VECTOR2I(MM(x), MM(y))
+SH = 0.0      # spostamento in y del gruppo dei componenti in basso
+def P(x, y): return VECTOR2I(MM(x), MM(y + SH))
 
 LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wc2.pretty")
 def place(lib, name, ref, x, y, rot=0, back=False, value=""):
@@ -38,7 +39,7 @@ def pad(fp, num):
     raise KeyError((fp.GetReference(), num))
 
 def padxy(fp, num):
-    v = pad(fp, num).GetPosition(); return (ToMM(v.x), ToMM(v.y))
+    v = pad(fp, num).GetPosition(); return (ToMM(v.x), ToMM(v.y) - SH)
 
 def setnet(fp, num, n):
     for p in fp.Pads():
@@ -78,7 +79,7 @@ for (x, y, r) in top:
 
 NG = len(leds)          # LED delle lettere
 leds += [(4, 236, 0), (4, -6, 180), (246, -6, 180), (246, 236, 0)]     # puntini dei minuti, a 121 mm dal centro
-VIA = [(8.2, 237.65), (3.3, -7.65), (241.8, -7.65), (248.45, 239.4)]   # vie di massa degli angoli
+VIA = [(8.2, 237.65), (3.3, -7.65), (241.8, -7.65), (246.7, 237.65)]   # vie di massa degli angoli
 ledfp = []
 for k, (x, y, r) in enumerate(leds):
     n = k + 1
@@ -122,7 +123,7 @@ def smd(kind, ref, x, y, r, value, n1, n2):
 
 def gnd_out(fp, num, d=1.5):
     # via sulla prosecuzione centro-componente -> pad
-    px, py = padxy(fp, num); c = fp.GetPosition(); cx, cy = ToMM(c.x), ToMM(c.y)
+    px, py = padxy(fp, num); c = fp.GetPosition(); cx, cy = ToMM(c.x), ToMM(c.y) - SH
     vx, vy = px - cx, py - cy; L = math.hypot(vx, vy) or 1
     gnd_via_to(px + vx / L * d, py + vy / L * d, px, py)
 
@@ -141,6 +142,7 @@ track([Q(1, 2), (238, Q(1, 2)[1]), (241.3, t[1]), t], f"D{NG+2}")
 track(sotto(2, -1) + [Q(3, 4)], f"D{NG+3}", 0.25)
 
 # ---------------- ESP32-S3 saldato, attacco antenna verso il basso ----------------
+SH = -6.0
 EX, EY = 98.0, 233.25
 U1 = place("RF_Module", "ESP32-S3-WROOM-1", "U1", EX, EY, 180, value="ESP32-S3-WROOM-1U-N8R2")
 PINS = {1: "GND", 2: "+3V3", 3: "EN", 25: "LED_33", 5: "SCL", 6: "SDA", 13: "USB_DN", 14: "USB_DP",       # IO48, IO5, IO6, IO19, IO20
@@ -163,7 +165,7 @@ for n in ("A4", "A9", "B4", "B9"): setnet(J1, n, "+5V")
 setnet(J1, "A5", "CC1"); setnet(J1, "B5", "CC2")
 for n in ("A6", "B6"): setnet(J1, n, "USB_DP")
 for n in ("A7", "B7"): setnet(J1, n, "USB_DN")
-sh = sorted([(ToMM(p.GetPosition().x), ToMM(p.GetPosition().y)) for p in J1.Pads() if p.GetNumber() == "S1"])
+sh = sorted([(ToMM(p.GetPosition().x), ToMM(p.GetPosition().y) - SH) for p in J1.Pads() if p.GetNumber() == "S1"])
 for n in ("A1", "A12"):
     px, py = padxy(J1, n); sx, sy = min(sh[:2], key=lambda q: abs(q[1] - py))
     track([(px, py), (sx, sy)], "GND", 0.5)
@@ -200,19 +202,19 @@ C9 = smd("C8", "C9", 145, 231, 0, "10uF", "+3V3", "GND"); gnd_out(C9, 2)
 
 # 5 V del regolatore preso direttamente dall'area LED, sopra le linee dati
 cx, cy = padxy(C8, 2); x3, y3 = padxy(U4, 3)
-track([(x3, y3), (x3, cy + 0.6), (cx, cy), (cx, 215)], "+5V", 0.8)
+track([(x3, y3), (x3, cy + 0.6), (cx, cy), (cx, 218)], "+5V", 0.8)
 # dorsale 3,3 V sul retro verso i sensori
 px, py = padxy(U1, 2)
 track([(px, py), (EX + 11.2, py), padxy(C5, 1)], "+3V3", 0.5); via(EX + 11.2, py, "+3V3")
 track([(EX + 11.2, py), (EX + 10.3, 236.4), (40, 236.4), (40, 242.5)], "+3V3", 0.6, layer=pcbnew.B_Cu)
 
 # ---------------- dati LED a 5 V (vicino al primo LED) ----------------
-U2 = place("Package_TO_SOT_SMD", "SOT-23-5", "U2", 47, 217.5, 180, value="SN74AHCT1G125DBVR")
+U2 = place("Package_TO_SOT_SMD", "SOT-23-5", "U2", 47, 223.5, 180, value="SN74AHCT1G125DBVR")
 setnet(U2, 1, "GND"); setnet(U2, 2, "LED_33"); setnet(U2, 3, "GND"); setnet(U2, 4, "DATA_SH"); setnet(U2, 5, "+5V")
 for num in (1, 3):
     px, py = padxy(U2, num); gnd_via_to(px + 1.6, py, px, py)
-C2 = smd("C", "C2", 47, 213.2, 180, "100nF", "GND", "+5V"); gnd_out(C2, 1)
-R3 = smd("R", "R3", 40, 216.5, 180, "330", "DATA_SH", "DATA0")
+C2 = smd("C", "C2", 47, 219.2, 180, "100nF", "GND", "+5V"); gnd_out(C2, 1)
+R3 = smd("R", "R3", 40, 222.5, 180, "330", "DATA_SH", "DATA0")
 for ref, x, y, r in (("C4", 189.5, 227, 0), ("C10", 201.5, 227, 0), ("C11", 28, 230, 90)):
     c = smd("CE", ref, x, y, r, "100uF 16V", "+5V", "GND"); gnd_out(c, 2, 2.2)
     for p in c.Pads():
@@ -232,7 +234,7 @@ for n, nm in ((1, "GND"), (2, "+3V3"), (3, "SDA"), (4, "SCL"), ("MP", "GND")): s
 px, py = padxy(J2, 1); gnd_via_to(px, py - 1.6, px, py)
 for p in J2.Pads():
     if p.GetNumber() == "MP":
-        x, y = ToMM(p.GetPosition().x), ToMM(p.GetPosition().y); gnd_via_to(x + (1.5 if x > 138.5 else -1.5), y, x, y)
+        x, y = ToMM(p.GetPosition().x), ToMM(p.GetPosition().y) - SH; gnd_via_to(x + (1.5 if x > 138.5 else -1.5), y, x, y)
 # fori facoltativi (non montati): microfono, radar di presenza, ripristino
 def holes(ref, n, x, y, value, names):
     fp = place("Connector_PinHeader_2.54mm", f"PinHeader_1x{n:02d}_P2.54mm_Vertical", ref, x, y, 90, value=value)
@@ -245,7 +247,7 @@ for n, k, xd in ((34, 3, 53), (35, 4, 56)):      # segnali del microfono, sul da
 J4 = holes("J4", 5, 55, 224, "RADAR LD2410C", ["RAD_OUT", "RAD_TX", "RAD_RX", "GND", "+5V"])
 J5 = holes("J5", 3, 76, 224, "RIPRISTINO", ["BOOT", "GND", "EN"])
 
-x, y = padxy(J4, 5); track([(x, y), (x, 215.5)], "+5V", 0.8, layer=pcbnew.B_Cu); via(x, 215.5, "+5V")
+x, y = padxy(J4, 5); track([(x, y), (x, 219.5)], "+5V", 0.8, layer=pcbnew.B_Cu); via(x, 219.5, "+5V")
 
 for n in (4, 5): pad(J4, n).SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
@@ -261,9 +263,10 @@ for fp, title, names, dy in ((J3, "MICROFONO INMP441", ["3V3", "GND", "SCK", "WS
         x, y = padxy(fp, k + 1); label(nm, x, y + dy, 0.8, 90)
     label(title, (padxy(fp, 1)[0] + x) / 2, y + dy * 1.75, 1.0)
 label("I2C / QWIIC 3V3", 138.5, 236.5); label("USB-C 5V 3A", 158, 231.5)
-label("WordClock 2  v3  ESP32-S3", 125, 213.5, 1.5)
+label("WordClock 2  v3  ESP32-S3", 125, 219.5, 1.5)
 label("GND", 135.6, 238.6, 0.8, 90, pcbnew.F_SilkS)
 
+SH = 0.0
 for i, (x, y) in enumerate([(35, 35), (215, 35), (35, 195), (215, 195), (115, 115)]):
     place("MountingHole", "MountingHole_3.2mm_M3", f"H{i+1}", x, y, value="M3")
 for fp in (J1, C3, U4, C8):

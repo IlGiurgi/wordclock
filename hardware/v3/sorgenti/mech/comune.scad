@@ -12,7 +12,7 @@ BR = 1.2;           // ponticelli che tengono i vuoti interni delle lettere
 ROWS = ["SONORLEBORE","ÈRLUNASDUEZ","TREOTTONOVE","DIECIUNDICI","DODICISETTE",
         "QUATTROCSEI","CINQUEAMENO","ECUNOQUARTO","VENTICINQUE","DIECIPMEZZA"];
 DOTS = [[-121,121],[121,121],[-121,-121],[121,-121]];   // puntini dei minuti: 39 mm dai bordi, a meta' fra le lettere e gli angoli
-LUX = [0,-119];                                         // sensore di luce sulla scheda
+LUX = [0,-113];                                         // sensore di luce sulla scheda
 HOLES = [[-90,80],[90,80],[-90,-80],[90,-80],[-10,0]];  // fori M3 della scheda
 function cx(c) = (c - 5) * PITCH;
 function cy(r) = (4.5 - r) * PITCH;
