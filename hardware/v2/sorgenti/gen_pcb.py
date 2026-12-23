@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # Genera la scheda WordClock 2 (KiCad 7). Sorgente di verita' per footprint, reti e tracce della griglia LED.
-import pcbnew, math, sys
+import pcbnew, math, sys, os
 from pcbnew import VECTOR2I, FromMM as MM, ToMM
 
 FPL = "/usr/share/kicad/footprints/"
@@ -21,8 +21,9 @@ def net(name):
 
 def P(x, y): return VECTOR2I(MM(x), MM(y))
 
+LOCAL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wc2.pretty")
 def place(lib, name, ref, x, y, rot=0, back=False, value=""):
-    fp = pcbnew.FootprintLoad(FPL + lib + ".pretty", name)
+    fp = pcbnew.FootprintLoad(LOCAL if lib == "wc2" else FPL + lib + ".pretty", name)
     fp.SetReference(ref); fp.SetValue(value or name)
     fp.SetPosition(P(x, y))
     fp.SetOrientationDegrees(rot)
@@ -112,7 +113,7 @@ for k in range(4, len(leds) - 1):
 # ---------------- ESP32 DevKitC (retro, su zoccoli) ----------------
 ROWL = ["3V3","EN","VP","VN","IO34","IO35","IO32","IO33","IO25","IO26","IO27","IO14","IO12","GND","IO13","SD2","SD3","CMD","5V"]
 ROWR = ["GND","IO23","IO22","TXD","RXD","IO21","GND","IO19","IO18","IO5","IO17","IO16","IO4","IO0","IO2","IO15","SD1","SD0","CLK"]
-NETMAP = {"3V3":"+3V3","GND":"GND","IO32":"GPIO32","IO33":"GPIO33","IO25":"MIC_WS","IO26":"MIC_SCK",
+NETMAP = {"IO27":"GPIO27", "3V3":"+3V3","GND":"GND","IO32":"GPIO32","IO33":"GPIO33","IO25":"MIC_WS","IO26":"MIC_SCK",
           "IO35":"MIC_SD","IO21":"SDA","IO22":"SCL","5V":"ESP5V"}
 ESP_X1 = 130.0          # pin 1 (lato antenna)
 def socket(ref, y, names):
@@ -156,13 +157,15 @@ R4 = place("Resistor_SMD", "R_0603_1608Metric", "R4", 152, 241, 0, value="10k");
 J5 = place("Connector_PinSocket_2.54mm", "PinSocket_1x06_P2.54mm_Vertical", "J5", 160, 237, 90, back=True, value="Mic INMP441")
 for i, n in enumerate(["+3V3", "GND", "MIC_SCK", "MIC_WS", "MIC_SD", "GND"]): setnet(J5, i + 1, n)
 
-J1 = place("Connector_BarrelJack", "BarrelJack_Horizontal", "J1", 200, 236, 0, back=True, value="DC-005 5.5x2.1")
-for r in (0, 90, 180, 270):
-    J1.SetOrientationDegrees(r)
-    x2, y2 = padxy(J1, 2)
-    if abs(x2 - 200) < 0.01 and abs(y2 - 242) < 0.01: break
-else: raise SystemExit("orientamento jack")
-setnet(J1, 1, "VIN"); setnet(J1, 2, "GND"); setnet(J1, 3, "GND")
+# Ingresso 5 V: morsetto a vite. Ci si avvitano i due fili di una presa USB-C da pannello
+# (montata sul fondo dell'orologio), alimentata da un caricatore USB 5 V 3 A.
+J1 = place("TerminalBlock_Phoenix", "TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal", "J1", 197, 243, 180, back=True, value="KF301-5.0-2P")
+setnet(J1, 1, "VIN"); setnet(J1, 2, "GND")
+# Sensori esterni: I2C (temperatura/umidita' ecc.) e ingresso digitale (presenza PIR / radar)
+J6 = place("Connector_PinSocket_2.54mm", "PinSocket_1x04_P2.54mm_Vertical", "J6", 158, 229, 90, back=True, value="Sensori I2C")
+for k, n in enumerate(["+3V3", "GND", "SDA", "SCL"]): setnet(J6, k + 1, n)
+J7 = place("Connector_PinSocket_2.54mm", "PinSocket_1x03_P2.54mm_Vertical", "J7", 170, 229, 90, back=True, value="Sensore presenza")
+for k, n in enumerate(["+5V_S", "GND", "GPIO27"]): setnet(J7, k + 1, n)
 F1 = place("Fuse", "Fuse_2920_7451Metric", "F1", 186, 236, 180, value="PTC 4A hold")
 setnet(F1, 1, "VIN"); setnet(F1, 2, "+5V")
 C3 = place("Capacitor_THT", "CP_Radial_D10.0mm_P5.00mm", "C3", 213, 232, 0, back=True, value="1000uF 10V")
@@ -203,7 +206,7 @@ NT = place("Resistor_SMD", "R_0805_2012Metric", "R5", fx - 5, 218, 0, value="0R"
 setnet(NT, 1, "+5V_S"); setnet(NT, 2, "+5V")
 track([padxy(NT, 2), (fx, 218)], "+5V", 1.0)
 for fp, num in [(D1, 2), (U2, 5), (C2, 1)]: setnet(fp, num, "+5V_S")
-for fp, num in [(F1, 2), (C3, 1), (C3, 2), (J1, 2), (J1, 3), (C4, 1), (NT, 2), (J5, 2), (J5, 6), (BT1, 2)]:
+for fp, num in [(F1, 2), (C3, 1), (C3, 2), (J1, 2), (C4, 1), (NT, 2), (J5, 2), (J5, 6), (BT1, 2), (J6, 2), (J7, 2)]:
     pad(fp, num).SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 
 # ---------------- bordo e zone ----------------
