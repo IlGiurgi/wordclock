@@ -34,8 +34,7 @@ Questi sensori sono solo predisposti: il firmware attuale non li legge ancora.
 - Piedinatura ESP32 DevKitC: confrontata con la documentazione Espressif, coincide (fila sinistra 3V3, EN, VP, VN, 34, 35, 32, 33, 25, 26, 27, 14, 12, GND, 13, D2, D3, CMD, 5V).
   La scheda ha fori per entrambe le larghezze comuni (25,4 e 27,94 mm tra le file).
 - Il jack DC è stato tolto: al suo posto il morsetto a vite per la presa USB-C sul fondo.
-- Ancora da verificare: portabatteria Keystone 103 (C238065), quale piedino è il + (sulla scheda è il pad quadrato).
-  Se non si trova il datasheet, si controlla il segno + stampato sul portabatteria quando arriva.
+- Portabatteria Keystone 103 (C238065): verificato sul datasheet Keystone, il + è il piedino sotto la linguetta = pad quadrato sulla scheda (VBAT).
 
 ## Stampa della griglia
 - Faccia in giù sul piatto, nessun supporto. Strato 0,2 mm.
