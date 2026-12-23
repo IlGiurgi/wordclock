@@ -11,7 +11,7 @@ L = 150;                       // mezzo lato: la lastra sporge di 10 mm a destra
 TOP = 158.7;                   // sopra arriva sotto la piega della lastra (interno a 159)
 VITI = [-100, 100];            // viti attraverso la piega, a VZ mm dal retro della lastra
 VZ = 8;
-PIL = [[-143,151.5],[143,151.5],[-143,-143],[143,-143]];   // colonnine per il fondo
+PIL = [[-130,120],[130,120],[-130,-100],[130,-100]];   // colonnine per il fondo, passano nei fori della scheda
 MIC = -78;                     // forellini per il microfono nel bordo sotto
 module sagoma(o = 0) translate([-L + o, -L + o]) square([2*L - 2*o, L + TOP - 2*o]);
 module pareti() difference() {
@@ -34,14 +34,11 @@ module model() {
     translate([-4.5, -L - 1]) square([9, L + LUX[1] + 3.5]);
   }
   for (p = PIL) translate([p[0], p[1], 0]) difference() {
-    linear_extrude(TOT - FONDO) union() {
-      circle(d = 9);
-      translate([p[0] > 0 ? 0 : -6, -4.5]) square([6, 9]);
-    }
+    linear_extrude(TOT - FONDO) circle(d = 7.2);
     translate([0, 0, TOT - FONDO - 11]) cylinder(d = 2.6, h = 13);
   }
   for (x = VITI) difference() {      // blocchetti per le viti della piega
-    translate([x - 7, TOP - 13, 0]) cube([14, 13, 14]);
+    translate([x - 7, TOP - 12, 0]) cube([14, 12, 14]);
     translate([x, TOP + 1, VZ]) rotate([90, 0, 0]) cylinder(d = 2.6, h = 13);
   }
 }

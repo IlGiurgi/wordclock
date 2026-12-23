@@ -11,7 +11,7 @@ K = CAP / 690;      // mm per unita' del font
 BR = 1.2;           // ponticelli che tengono i vuoti interni delle lettere
 ROWS = ["SONORLEBORE","ÈRLUNASDUEZ","TREOTTONOVE","DIECIUNDICI","DODICISETTE",
         "QUATTROCSEI","CINQUEAMENO","ECUNOQUARTO","VENTICINQUE","DIECIPMEZZA"];
-DOTS = [[-115,105],[115,105],[-115,-105],[115,-105]];   // LED dei minuti agli angoli
+DOTS = [[-141,141],[141,141],[-141,-141],[141,-141]];   // puntini dei minuti: 19 mm dai bordi, in proporzione come sui QLOCKTWO
 LUX = [0,-119];                                         // sensore di luce sulla scheda
 HOLES = [[-90,80],[90,80],[-90,-80],[90,-80],[-10,0]];  // fori M3 della scheda
 function cx(c) = (c - 5) * PITCH;
@@ -35,5 +35,5 @@ module lettera(ch) {
 }
 module tagli() {
   for (r = [0:9]) for (c = [0:10]) translate([cx(c), cy(r)]) lettera(ROWS[r][c]);
-  for (d = DOTS) translate(d) circle(d = 4);
+  for (d = DOTS) translate(d) circle(d = 3.5);
 }

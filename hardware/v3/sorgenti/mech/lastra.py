@@ -39,9 +39,9 @@ d.saveas(dest + "/lastra_sviluppo_piano.dxf"); print("sviluppo 320 x %.2f" % (h 
 # fondo in compensato 3 mm visto da DIETRO (x specchiata)
 d = ezdxf.new(units=4); m = d.modelspace()
 m.add_lwpolyline([(-147.8, -147.8), (147.8, -147.8), (147.8, 156.5), (-147.8, 156.5)], close=True)
-for x in (-143, 143):
-    for y in (-143, 151.5): m.add_circle((x, y), 1.7)
+for x in (-130, 130):
+    for y in (-100, 120): m.add_circle((x, y), 1.7)
 m.add_lwpolyline([(-126, -136), (-44, -136), (-44, -112), (-126, -112)], close=True)     # presa USB-C
 for x in (-80, 80):                                                                    # asole per appendere
-    m.add_circle((x, 126), 4.5); m.add_lwpolyline([(x-2.2, 126), (x+2.2, 126), (x+2.2, 138), (x-2.2, 138)], close=True)
+    m.add_circle((x, 122), 4.5); m.add_lwpolyline([(x-2.2, 122), (x+2.2, 122), (x+2.2, 134), (x-2.2, 134)], close=True)
 d.saveas(dest + "/fondo_compensato.dxf")

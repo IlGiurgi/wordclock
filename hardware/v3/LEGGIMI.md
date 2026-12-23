@@ -13,9 +13,10 @@ Niente saldature, niente pila, un solo cavo USB-C dietro.
 - `sorgenti/`: script che generano tutto. `immagini/`: viste del risultato.
 
 ## Scheda
-- 250 x 246 mm, 2 strati, **spessore 1,2 mm**, rame 1 oz. Tutti i componenti sul davanti (un lato solo). Su JLCPCB va scelto il
+- 291 x 291 mm, 2 strati, **spessore 1,2 mm**, rame 1 oz. Tutti i componenti sul davanti (un lato solo). Su JLCPCB va scelto il
   montaggio **"Standard"**: i LED e l'ESP32 non sono ammessi in quello "Economic".
-- 114 LED WS2812B compatibili (XL-5050RGBC-2812B), nello stesso ordine di oggi.
+- 114 LED WS2812B compatibili (XL-5050RGBC-2812B), nello stesso ordine di oggi. I 4 puntini dei minuti stanno a 19 mm dai bordi della lastra,
+  in proporzione come sui QLOCKTWO: per questo la scheda è larga quasi quanto la struttura.
 - ESP32-S3-WROOM-1U-N8R2 saldato. È la versione con attacco per **antenna esterna**: serve un'antenna WiFi 2,4 GHz adesiva
   con connettore IPEX/U.FL (circa 0,50 $), da incollare all'interno del fondo in compensato, lontano dalla lastra.
   La lastra di metallo davanti disturberebbe un'antenna sulla scheda.

@@ -3,293 +3,293 @@
   (placement
     (resolution um 10)
     (component LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm
-      (place LED70 250000 -1050000 front 0)
-      (place LED109 1250000 -250000 front 0)
-      (place LED2 2400000 -100000 front 180)
-      (place LED87 1250000 -650000 front 0)
-      (place LED15 2250000 -2050000 front 180)
-      (place LED57 1850000 -1250000 front 180)
-      (place LED77 1450000 -850000 front 180)
-      (place LED75 1050000 -850000 front 180)
-      (place LED52 850000 -1250000 front 180)
-      (place LED5 250000 -2050000 front 180)
-      (place LED113 450000 -250000 front 0)
-      (place LED53 1050000 -1250000 front 180)
-      (place LED99 1450000 -450000 front 180)
-      (place LED19 1650000 -1850000 front 0)
-      (place LED31 1050000 -1650000 front 180)
-      (place LED114 250000 -250000 front 0)
-      (place LED89 850000 -650000 front 0)
-      (place LED76 1250000 -850000 front 180)
+      (place LED111 850000 -250000 front 0)
+      (place LED83 2050000 -650000 front 0)
       (place LED10 1250000 -2050000 front 180)
-      (place LED28 450000 -1650000 front 180)
-      (place LED54 1250000 -1250000 front 180)
-      (place LED56 1650000 -1250000 front 180)
-      (place LED68 650000 -1050000 front 0)
+      (place LED60 2250000 -1050000 front 0)
       (place LED81 2250000 -850000 front 180)
-      (place LED108 1450000 -250000 front 0)
-      (place LED1 2400000 -2200000 front 180)
+      (place LED62 1850000 -1050000 front 0)
+      (place LED18 1850000 -1850000 front 0)
+      (place LED20 1450000 -1850000 front 0)
+      (place LED63 1650000 -1050000 front 0)
+      (place LED2 2660000 260000 front 180)
+      (place LED47 450000 -1450000 front 0)
+      (place LED53 1050000 -1250000 front 180)
+      (place LED8 850000 -2050000 front 180)
+      (place LED110 1050000 -250000 front 0)
+      (place LED13 1850000 -2050000 front 180)
+      (place LED42 1450000 -1450000 front 0)
+      (place LED37 2250000 -1650000 front 180)
+      (place LED35 1850000 -1650000 front 180)
+      (place LED25 450000 -1850000 front 0)
+      (place LED101 1850000 -450000 front 180)
+      (place LED3 -160000 260000 front 180)
+      (place LED36 2050000 -1650000 front 180)
+      (place LED31 1050000 -1650000 front 180)
+      (place LED102 2050000 -450000 front 180)
+      (place LED58 2050000 -1250000 front 180)
+      (place LED66 1050000 -1050000 front 0)
+      (place LED72 450000 -850000 front 180)
+      (place LED52 850000 -1250000 front 180)
+      (place LED79 1850000 -850000 front 180)
+      (place LED96 850000 -450000 front 180)
+      (place LED70 250000 -1050000 front 0)
+      (place LED76 1250000 -850000 front 180)
+      (place LED11 1450000 -2050000 front 180)
+      (place LED98 1250000 -450000 front 180)
+      (place LED22 1050000 -1850000 front 0)
+      (place LED104 2250000 -250000 front 0)
+      (place LED68 650000 -1050000 front 0)
+      (place LED80 2050000 -850000 front 180)
+      (place LED74 850000 -850000 front 180)
+      (place LED71 250000 -850000 front 180)
+      (place LED33 1450000 -1650000 front 180)
+      (place LED106 1850000 -250000 front 0)
+      (place LED23 850000 -1850000 front 0)
+      (place LED39 2050000 -1450000 front 0)
+      (place LED100 1650000 -450000 front 180)
+      (place LED93 250000 -450000 front 180)
+      (place LED9 1050000 -2050000 front 180)
+      (place LED82 2250000 -650000 front 0)
+      (place LED5 250000 -2050000 front 180)
+      (place LED14 2050000 -2050000 front 180)
       (place LED69 450000 -1050000 front 0)
       (place LED7 650000 -2050000 front 180)
-      (place LED33 1450000 -1650000 front 180)
-      (place LED24 650000 -1850000 front 0)
-      (place LED55 1450000 -1250000 front 180)
-      (place LED34 1650000 -1650000 front 180)
-      (place LED100 1650000 -450000 front 180)
-      (place LED90 650000 -650000 front 0)
       (place LED85 1650000 -650000 front 0)
-      (place LED92 250000 -650000 front 0)
-      (place LED45 850000 -1450000 front 0)
-      (place LED40 1850000 -1450000 front 0)
-      (place LED97 1050000 -450000 front 180)
-      (place LED67 850000 -1050000 front 0)
-      (place LED27 250000 -1650000 front 180)
-      (place LED20 1450000 -1850000 front 0)
-      (place LED74 850000 -850000 front 180)
-      (place LED12 1650000 -2050000 front 180)
-      (place LED94 450000 -450000 front 180)
-      (place LED93 250000 -450000 front 180)
-      (place LED32 1250000 -1650000 front 180)
-      (place LED66 1050000 -1050000 front 0)
-      (place LED37 2250000 -1650000 front 180)
-      (place LED51 650000 -1250000 front 180)
-      (place LED59 2250000 -1250000 front 180)
-      (place LED44 1050000 -1450000 front 0)
-      (place LED3 100000 -100000 front 180)
-      (place LED80 2050000 -850000 front 180)
-      (place LED95 650000 -450000 front 180)
-      (place LED83 2050000 -650000 front 0)
-      (place LED16 2250000 -1850000 front 0)
-      (place LED103 2250000 -450000 front 180)
-      (place LED47 450000 -1450000 front 0)
-      (place LED14 2050000 -2050000 front 180)
-      (place LED104 2250000 -250000 front 0)
-      (place LED17 2050000 -1850000 front 0)
-      (place LED84 1850000 -650000 front 0)
-      (place LED46 650000 -1450000 front 0)
-      (place LED60 2250000 -1050000 front 0)
-      (place LED72 450000 -850000 front 180)
-      (place LED18 1850000 -1850000 front 0)
-      (place LED4 100000 -2200000 front 180)
-      (place LED71 250000 -850000 front 180)
-      (place LED42 1450000 -1450000 front 0)
-      (place LED101 1850000 -450000 front 180)
-      (place LED73 650000 -850000 front 180)
-      (place LED49 250000 -1250000 front 180)
-      (place LED88 1050000 -650000 front 0)
-      (place LED64 1450000 -1050000 front 0)
-      (place LED30 850000 -1650000 front 180)
-      (place LED9 1050000 -2050000 front 180)
-      (place LED38 2250000 -1450000 front 0)
-      (place LED86 1450000 -650000 front 0)
-      (place LED107 1650000 -250000 front 0)
-      (place LED63 1650000 -1050000 front 0)
-      (place LED62 1850000 -1050000 front 0)
-      (place LED6 450000 -2050000 front 180)
-      (place LED48 250000 -1450000 front 0)
-      (place LED98 1250000 -450000 front 180)
-      (place LED25 450000 -1850000 front 0)
-      (place LED78 1650000 -850000 front 180)
-      (place LED112 650000 -250000 front 0)
-      (place LED35 1850000 -1650000 front 180)
-      (place LED23 850000 -1850000 front 0)
-      (place LED79 1850000 -850000 front 180)
-      (place LED41 1650000 -1450000 front 0)
-      (place LED39 2050000 -1450000 front 0)
-      (place LED58 2050000 -1250000 front 180)
-      (place LED111 850000 -250000 front 0)
-      (place LED21 1250000 -1850000 front 0)
-      (place LED110 1050000 -250000 front 0)
-      (place LED29 650000 -1650000 front 180)
-      (place LED65 1250000 -1050000 front 0)
-      (place LED36 2050000 -1650000 front 180)
-      (place LED61 2050000 -1050000 front 0)
       (place LED43 1250000 -1450000 front 0)
-      (place LED106 1850000 -250000 front 0)
-      (place LED96 850000 -450000 front 180)
-      (place LED82 2250000 -650000 front 0)
+      (place LED1 2660000 -2560000 front 0)
+      (place LED38 2250000 -1450000 front 0)
+      (place LED40 1850000 -1450000 front 0)
+      (place LED6 450000 -2050000 front 180)
+      (place LED28 450000 -1650000 front 180)
+      (place LED17 2050000 -1850000 front 0)
+      (place LED73 650000 -850000 front 180)
+      (place LED59 2250000 -1250000 front 180)
+      (place LED99 1450000 -450000 front 180)
       (place LED91 450000 -650000 front 0)
-      (place LED26 250000 -1850000 front 0)
+      (place LED48 250000 -1450000 front 0)
+      (place LED64 1450000 -1050000 front 0)
+      (place LED67 850000 -1050000 front 0)
+      (place LED45 850000 -1450000 front 0)
+      (place LED78 1650000 -850000 front 180)
+      (place LED29 650000 -1650000 front 180)
+      (place LED51 650000 -1250000 front 180)
+      (place LED21 1250000 -1850000 front 0)
+      (place LED4 -160000 -2560000 front 0)
+      (place LED49 250000 -1250000 front 180)
+      (place LED89 850000 -650000 front 0)
+      (place LED103 2250000 -450000 front 180)
+      (place LED87 1250000 -650000 front 0)
+      (place LED92 250000 -650000 front 0)
+      (place LED86 1450000 -650000 front 0)
+      (place LED30 850000 -1650000 front 180)
+      (place LED24 650000 -1850000 front 0)
+      (place LED34 1650000 -1650000 front 180)
+      (place LED108 1450000 -250000 front 0)
+      (place LED94 450000 -450000 front 180)
+      (place LED109 1250000 -250000 front 0)
+      (place LED88 1050000 -650000 front 0)
+      (place LED114 250000 -250000 front 0)
+      (place LED97 1050000 -450000 front 180)
+      (place LED15 2250000 -2050000 front 180)
+      (place LED77 1450000 -850000 front 180)
+      (place LED65 1250000 -1050000 front 0)
+      (place LED61 2050000 -1050000 front 0)
+      (place LED32 1250000 -1650000 front 180)
+      (place LED12 1650000 -2050000 front 180)
+      (place LED107 1650000 -250000 front 0)
+      (place LED27 250000 -1650000 front 180)
+      (place LED55 1450000 -1250000 front 180)
+      (place LED46 650000 -1450000 front 0)
+      (place LED112 650000 -250000 front 0)
+      (place LED16 2250000 -1850000 front 0)
+      (place LED57 1850000 -1250000 front 180)
+      (place LED75 1050000 -850000 front 180)
+      (place LED41 1650000 -1450000 front 0)
+      (place LED113 450000 -250000 front 0)
+      (place LED56 1650000 -1250000 front 180)
       (place LED50 450000 -1250000 front 180)
-      (place LED13 1850000 -2050000 front 180)
-      (place LED11 1450000 -2050000 front 180)
+      (place LED84 1850000 -650000 front 0)
+      (place LED19 1650000 -1850000 front 0)
+      (place LED54 1250000 -1250000 front 180)
+      (place LED95 650000 -450000 front 180)
+      (place LED26 250000 -1850000 front 0)
+      (place LED44 1050000 -1450000 front 0)
+      (place LED90 650000 -650000 front 0)
       (place LED105 2050000 -250000 front 0)
-      (place LED102 2050000 -450000 front 180)
-      (place LED22 1050000 -1850000 front 0)
-      (place LED8 850000 -2050000 front 180)
     )
     (component C_0603_1608Metric
-      (place C138 2250000 -1407000 front 0)
-      (place C205 2050000 -207000 front 0)
-      (place C174 850000 -893000 front 180)
-      (place C111 1450000 -2093000 front 180)
-      (place C125 450000 -1807000 front 0)
-      (place C156 1650000 -1293000 front 180)
-      (place C126 250000 -1807000 front 0)
-      (place C122 1050000 -1807000 front 0)
-      (place C178 1650000 -893000 front 180)
-      (place C140 1850000 -1407000 front 0)
-      (place C106 450000 -2093000 front 180)
-      (place C120 1450000 -1807000 front 0)
-      (place C136 2050000 -1693000 front 180)
-      (place C191 450000 -607000 front 0)
-      (place C139 2050000 -1407000 front 0)
-      (place C117 2050000 -1807000 front 0)
-      (place C173 650000 -893000 front 180)
-      (place C170 250000 -1007000 front 0)
-      (place C148 250000 -1407000 front 0)
-      (place C210 1050000 -207000 front 0)
-      (place C121 1250000 -1807000 front 0)
-      (place C202 2050000 -493000 front 180)
-      (place C187 1250000 -607000 front 0)
-      (place C203 2250000 -493000 front 180)
-      (place C154 1250000 -1293000 front 180)
-      (place C158 2050000 -1293000 front 180)
-      (place C145 850000 -1407000 front 0)
-      (place C181 2250000 -893000 front 180)
-      (place C184 1850000 -607000 front 0)
-      (place C165 1250000 -1007000 front 0)
-      (place C110 1250000 -2093000 front 180)
-      (place C116 2250000 -1807000 front 0)
-      (place C186 1450000 -607000 front 0)
-      (place C177 1450000 -893000 front 180)
-      (place C146 650000 -1407000 front 0)
-      (place C172 450000 -893000 front 180)
-      (place C175 1050000 -893000 front 180)
-      (place C208 1450000 -207000 front 0)
-      (place C101 2400000 -2243000 front 180)
-      (place C198 1250000 -493000 front 180)
-      (place C104 100000 -2243000 front 180)
-      (place C164 1450000 -1007000 front 0)
-      (place C153 1050000 -1293000 front 180)
-      (place C179 1850000 -893000 front 180)
-      (place C128 450000 -1693000 front 180)
-      (place C109 1050000 -2093000 front 180)
-      (place C209 1250000 -207000 front 0)
-      (place C132 1250000 -1693000 front 180)
-      (place C115 2250000 -2093000 front 180)
-      (place C5 1115000 -2366000 front 0)
-      (place C160 2250000 -1007000 front 0)
-      (place C147 450000 -1407000 front 0)
       (place C144 1050000 -1407000 front 0)
-      (place C130 850000 -1693000 front 180)
-      (place C182 2250000 -607000 front 0)
-      (place C149 250000 -1293000 front 180)
-      (place C159 2250000 -1293000 front 180)
+      (place C214 250000 -207000 front 0)
+      (place C171 250000 -893000 front 180)
+      (place C177 1450000 -893000 front 180)
+      (place C122 1050000 -1807000 front 0)
+      (place C128 450000 -1693000 front 180)
+      (place C103 -160000 217000 front 180)
       (place C193 250000 -493000 front 180)
-      (place C194 450000 -493000 front 180)
-      (place C189 850000 -607000 front 0)
+      (place C206 1850000 -207000 front 0)
+      (place C105 250000 -2093000 front 180)
+      (place C195 650000 -493000 front 180)
+      (place C134 1650000 -1693000 front 180)
+      (place C127 250000 -1693000 front 180)
+      (place C201 1850000 -493000 front 180)
+      (place C101 2660000 -2517000 front 0)
+      (place C129 650000 -1693000 front 180)
+      (place C102 2660000 217000 front 180)
+      (place C160 2250000 -1007000 front 0)
+      (place C179 1850000 -893000 front 180)
+      (place C172 450000 -893000 front 180)
+      (place C212 650000 -207000 front 0)
+      (place C198 1250000 -493000 front 180)
+      (place C204 2250000 -207000 front 0)
+      (place C161 2050000 -1007000 front 0)
+      (place C199 1450000 -493000 front 180)
+      (place C2 2165000 -2225000 front 0)
+      (place C182 2250000 -607000 front 0)
+      (place C12 1210000 -2314000 front 0)
+      (place C191 450000 -607000 front 0)
+      (place C110 1250000 -2093000 front 180)
+      (place C203 2250000 -493000 front 180)
+      (place C162 1850000 -1007000 front 0)
+      (place C181 2250000 -893000 front 180)
+      (place C205 2050000 -207000 front 0)
+      (place C207 1650000 -207000 front 0)
       (place C163 1650000 -1007000 front 0)
       (place C7 1115000 -2294000 front 0)
-      (place C206 1850000 -207000 front 0)
-      (place C199 1450000 -493000 front 180)
-      (place C108 850000 -2093000 front 180)
+      (place C147 450000 -1407000 front 0)
       (place C176 1250000 -893000 front 180)
-      (place C102 2400000 -143000 front 180)
-      (place C201 1850000 -493000 front 180)
-      (place C127 250000 -1693000 front 180)
-      (place C188 1050000 -607000 front 0)
-      (place C133 1450000 -1693000 front 180)
-      (place C129 650000 -1693000 front 180)
-      (place C134 1650000 -1693000 front 180)
-      (place C196 850000 -493000 front 180)
-      (place C141 1650000 -1407000 front 0)
-      (place C135 1850000 -1693000 front 180)
-      (place C119 1650000 -1807000 front 0)
-      (place C152 850000 -1293000 front 180)
-      (place C166 1050000 -1007000 front 0)
-      (place C2 2165000 -2225000 front 0)
-      (place C113 1850000 -2093000 front 180)
-      (place C185 1650000 -607000 front 0)
-      (place C12 1210000 -2314000 front 0)
-      (place C123 850000 -1807000 front 0)
-      (place C118 1850000 -1807000 front 0)
-      (place C142 1450000 -1407000 front 0)
-      (place C162 1850000 -1007000 front 0)
-      (place C197 1050000 -493000 front 180)
-      (place C161 2050000 -1007000 front 0)
-      (place C213 450000 -207000 front 0)
-      (place C157 1850000 -1293000 front 180)
-      (place C211 850000 -207000 front 0)
-      (place C107 650000 -2093000 front 180)
-      (place C169 450000 -1007000 front 0)
-      (place C200 1650000 -493000 front 180)
-      (place C192 250000 -607000 front 0)
-      (place C183 2050000 -607000 front 0)
-      (place C180 2050000 -893000 front 180)
-      (place C150 450000 -1293000 front 180)
-      (place C212 650000 -207000 front 0)
       (place C143 1250000 -1407000 front 0)
-      (place C207 1650000 -207000 front 0)
+      (place C192 250000 -607000 front 0)
+      (place C118 1850000 -1807000 front 0)
+      (place C155 1450000 -1293000 front 180)
+      (place C121 1250000 -1807000 front 0)
+      (place C130 850000 -1693000 front 180)
+      (place C210 1050000 -207000 front 0)
+      (place C200 1650000 -493000 front 180)
+      (place C124 650000 -1807000 front 0)
+      (place C120 1450000 -1807000 front 0)
+      (place C116 2250000 -1807000 front 0)
+      (place C178 1650000 -893000 front 180)
+      (place C167 850000 -1007000 front 0)
+      (place C169 450000 -1007000 front 0)
+      (place C138 2250000 -1407000 front 0)
+      (place C154 1250000 -1293000 front 180)
+      (place C202 2050000 -493000 front 180)
+      (place C136 2050000 -1693000 front 180)
+      (place C157 1850000 -1293000 front 180)
       (place C190 650000 -607000 front 0)
-      (place C171 250000 -893000 front 180)
+      (place C152 850000 -1293000 front 180)
+      (place C159 2250000 -1293000 front 180)
+      (place C148 250000 -1407000 front 0)
+      (place C211 850000 -207000 front 0)
+      (place C150 450000 -1293000 front 180)
+      (place C126 250000 -1807000 front 0)
+      (place C189 850000 -607000 front 0)
+      (place C186 1450000 -607000 front 0)
+      (place C109 1050000 -2093000 front 180)
+      (place C142 1450000 -1407000 front 0)
+      (place C165 1250000 -1007000 front 0)
+      (place C125 450000 -1807000 front 0)
+      (place C197 1050000 -493000 front 180)
+      (place C158 2050000 -1293000 front 180)
+      (place C184 1850000 -607000 front 0)
+      (place C145 850000 -1407000 front 0)
+      (place C135 1850000 -1693000 front 180)
+      (place C196 850000 -493000 front 180)
+      (place C123 850000 -1807000 front 0)
+      (place C113 1850000 -2093000 front 180)
+      (place C137 2250000 -1693000 front 180)
       (place C114 2050000 -2093000 front 180)
       (place C168 650000 -1007000 front 0)
+      (place C139 2050000 -1407000 front 0)
+      (place C188 1050000 -607000 front 0)
+      (place C108 850000 -2093000 front 180)
+      (place C194 450000 -493000 front 180)
       (place C131 1050000 -1693000 front 180)
-      (place C124 650000 -1807000 front 0)
-      (place C214 250000 -207000 front 0)
-      (place C105 250000 -2093000 front 180)
-      (place C204 2250000 -207000 front 0)
-      (place C167 850000 -1007000 front 0)
+      (place C166 1050000 -1007000 front 0)
+      (place C104 -160000 -2517000 front 0)
+      (place C140 1850000 -1407000 front 0)
       (place C112 1650000 -2093000 front 180)
+      (place C153 1050000 -1293000 front 180)
+      (place C170 250000 -1007000 front 0)
+      (place C156 1650000 -1293000 front 180)
+      (place C141 1650000 -1407000 front 0)
+      (place C209 1250000 -207000 front 0)
+      (place C111 1450000 -2093000 front 180)
+      (place C173 650000 -893000 front 180)
+      (place C183 2050000 -607000 front 0)
+      (place C117 2050000 -1807000 front 0)
+      (place C149 250000 -1293000 front 180)
       (place C151 650000 -1293000 front 180)
-      (place C137 2250000 -1693000 front 180)
-      (place C195 650000 -493000 front 180)
-      (place C155 1450000 -1293000 front 180)
-      (place C103 100000 -143000 front 180)
-    )
-    (component "Lite-On_LTR-303ALS-01"
-      (place U3 1250000 -2340000 front 0)
-    )
-    (component "SOT-23-5"
-      (place U2 2120000 -2250000 front 0)
-    )
-    (component PinHeader_1x06_P2.54mm_Vertical
-      (place J3 400000 -2425000 front 90)
-    )
-    (component CP_Elec_6.3x5.4
-      (place C11 280000 -2300000 front 90)
-      (place C3 1585000 -2265000 front 0)
-      (place C4 1895000 -2270000 front 0)
-      (place C10 2015000 -2270000 front 0)
+      (place C174 850000 -893000 front 180)
+      (place C146 650000 -1407000 front 0)
+      (place C185 1650000 -607000 front 0)
+      (place C208 1450000 -207000 front 0)
+      (place C5 1115000 -2366000 front 0)
+      (place C106 450000 -2093000 front 180)
+      (place C115 2250000 -2093000 front 180)
+      (place C175 1050000 -893000 front 180)
+      (place C132 1250000 -1693000 front 180)
+      (place C180 2050000 -893000 front 180)
+      (place C119 1650000 -1807000 front 0)
+      (place C164 1450000 -1007000 front 0)
+      (place C187 1250000 -607000 front 0)
+      (place C213 450000 -207000 front 0)
+      (place C107 650000 -2093000 front 180)
+      (place C133 1450000 -1693000 front 180)
     )
     (component R_0603_1608Metric
-      (place R6 1542000 -2367500 front 0)
-      (place R2 1330000 -2290000 front 90)
       (place R5 1542000 -2397500 front 0)
       (place R4 1115000 -2318000 front 0)
+      (place R6 1542000 -2367500 front 0)
+      (place R2 1330000 -2290000 front 90)
       (place R3 2180000 -2260000 front 0)
       (place R1 1300000 -2290000 front 90)
-    )
-    (component "ESP32-S3-WROOM-1"
-      (place U1 980000 -2332500 front 180)
     )
     (component "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"
       (place J2 1385000 -2424000 front 0)
     )
-    (component MountingHole_3.2mm_M3
-      (place H1 350000 -350000 front 0)
-      (place H2 2150000 -350000 front 0)
-      (place H5 1150000 -1150000 front 0)
-      (place H4 2150000 -1950000 front 0)
-      (place H3 350000 -1950000 front 0)
+    (component CP_Elec_6.3x5.4
+      (place C11 280000 -2300000 front 90)
+      (place C4 1895000 -2270000 front 0)
+      (place C10 2015000 -2270000 front 0)
+      (place C3 1585000 -2265000 front 0)
+    )
+    (component "SOT-23-5"
+      (place U2 2120000 -2250000 front 0)
     )
     (component C_0805_2012Metric
-      (place C9 1450000 -2310000 front 0)
       (place C8 1470000 -2204000 front 0)
+      (place C9 1450000 -2310000 front 0)
       (place C6 1118000 -2342000 front 0)
     )
-    (component PinHeader_1x05_P2.54mm_Vertical
-      (place J4 550000 -2240000 front 90)
+    (component MountingHole_3.2mm_M3
+      (place H5 1150000 -1150000 front 0)
+      (place H1 350000 -350000 front 0)
+      (place H4 2150000 -1950000 front 0)
+      (place H2 2150000 -350000 front 0)
+      (place H3 350000 -1950000 front 0)
     )
     (component "SOT-223-3_TabPin2"
       (place U4 1470000 -2255000 front 180)
     )
-    (component PinHeader_1x03_P2.54mm_Vertical
-      (place J5 760000 -2240000 front 90)
+    (component "ESP32-S3-WROOM-1"
+      (place U1 980000 -2332500 front 180)
     )
     (component "USB_C_Receptacle_HRO_TYPE-C-31-M-12"
       (place J1 1640000 -2385000 front 90)
+    )
+    (component "Lite-On_LTR-303ALS-01"
+      (place U3 1250000 -2340000 front 0)
+    )
+    (component PinHeader_1x06_P2.54mm_Vertical
+      (place J3 400000 -2425000 front 90)
+    )
+    (component PinHeader_1x05_P2.54mm_Vertical
+      (place J4 550000 -2240000 front 90)
+    )
+    (component PinHeader_1x03_P2.54mm_Vertical
+      (place J5 760000 -2240000 front 90)
     )
   )
   (was_is
@@ -333,179 +333,100 @@
       (net +5V
         (wire
           (path B.Cu 2000
-            1570000 -2409500
-            1574000 -2409500
-          )
-        )
-      )
-      (net DATA0
-        (wire
-          (path F.Cu 3000
-            2188250 -2260000
-            2231750 -2216500
-            2375500 -2216500
-          )
-        )
-      )
-      (net D1
-        (wire
-          (path F.Cu 2000
-            2375500 -116500
-            2386019 -116500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            2424500 -2183500
-            2413981 -2183500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            2413981 -2183500
-            2384703 -2154222
-            2384703 -125335
-            2386019 -124019
-            2386019 -116500
-          )
-        )
-      )
-      (net D2
-        (wire
-          (path F.Cu 2000
-            2424500 -83500
-            2413981 -83500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            75500 -116500
-            86019 -116500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            86019 -116500
-            86019 -105701
-            115739 -75981
-            2406462 -75981
-            2413981 -83500
-          )
-        )
-      )
-      (net D3
-        (wire
-          (path F.Cu 2000
-            86019 -2216500
-            100000 -2202519
-            100000 -97481
-            113981 -83500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            124500 -83500
-            113981 -83500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            75500 -2216500
-            86019 -2216500
-          )
-        )
-      )
-      (net D4
-        (wire
-          (path F.Cu 2000
-            225500 -2066500
-            214981 -2066500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            124500 -2183500
-            135019 -2183500
-          )
-        )
-        (wire
-          (path F.Cu 2000
-            135019 -2183500
-            135019 -2146462
-            214981 -2066500
+            1570000 -2360500
+            1574000 -2360500
           )
         )
       )
       (net +3V3
         (wire
           (path B.Cu 3000
-            1378235 -2372968
-            1092568 -2372968
+            1380091 -2373027
+            1396293 -2373027
+            1443971 -2325349
+          )
+        )
+        (wire
+          (path B.Cu 3000
             1092000 -2372400
+            1092627 -2373027
+            1380091 -2373027
           )
         )
         (wire
           (path B.Cu 3000
-            1445331 -2326818
-            1399181 -2372968
-            1378235 -2372968
-          )
-        )
-        (wire
-          (path B.Cu 3000
-            1378235 -2372968
-            1378235 -2390816
+            1380091 -2373027
+            1380091 -2377299
           )
         )
         (wire
           (path F.Cu 3000
+            1380091 -2377299
+            1380000 -2377390
             1380000 -2404000
-            1380000 -2392581
-            1378235 -2390816
           )
         )
-        (via "Via[0-1]_600:300_um" 1378235 -2390816
+        (via "Via[0-1]_600:300_um" 1380091 -2377299
         )
         (wire
           (path F.Cu 3000
-            1123250 -2318000
-            1135528 -2305722
-            1209472 -2305722
-            1217750 -2314000
+            1099625 -2369200
+            1099625 -2350875
+            1108500 -2342000
           )
         )
         (wire
           (path F.Cu 3000
-            1440500 -2255000
+            1440500 -2257000
+            1438500 -2255000
+          )
+        )
+        (wire
+          (path F.Cu 3000
+            1440500 -2310000
+            1440500 -2257000
+          )
+        )
+        (wire
+          (path F.Cu 3000
+            1440500 -2257000
+            1499500 -2257000
             1501500 -2255000
           )
         )
         (wire
           (path F.Cu 3000
-            1438500 -2255000
-            1440500 -2255000
+            1443971 -2325349
+            1440500 -2321878
+            1440500 -2310000
+          )
+        )
+        (via "Via[0-1]_600:300_um" 1443971 -2325349
+        )
+        (wire
+          (path F.Cu 3000
+            1300000 -2281750
+            1330000 -2281750
           )
         )
         (wire
           (path F.Cu 3000
-            1440500 -2255000
-            1440500 -2310000
+            1123250 -2322712
+            1123250 -2318000
           )
-        )
-        (wire
-          (path F.Cu 3000
-            1445331 -2326818
-            1440500 -2321987
-            1440500 -2310000
-          )
-        )
-        (via "Via[0-1]_600:300_um" 1445331 -2326818
         )
         (wire
           (path F.Cu 3000
             1108500 -2342000
             1123250 -2327250
-            1123250 -2318000
+            1123250 -2322712
+          )
+        )
+        (wire
+          (path F.Cu 3000
+            1123250 -2322712
+            1209038 -2322712
+            1217750 -2314000
           )
         )
         (wire
@@ -520,19 +441,6 @@
             1241000 -2333500
             1221500 -2314000
             1217750 -2314000
-          )
-        )
-        (wire
-          (path F.Cu 3000
-            1099625 -2369200
-            1099625 -2350875
-            1108500 -2342000
-          )
-        )
-        (wire
-          (path F.Cu 3000
-            1330000 -2281750
-            1300000 -2281750
           )
         )
       )
@@ -551,18 +459,18 @@
         )
         (wire
           (path F.Cu 3000
-            1050755 -2351674
-            1056481 -2357400
+            1051015 -2349900
+            1056481 -2355366
             1056481 -2359700
           )
         )
-        (via "Via[0-1]_600:300_um" 1050755 -2351674
+        (via "Via[0-1]_600:300_um" 1051015 -2349900
         )
         (wire
           (path B.Cu 3000
             822819 -2240000
-            934493 -2351674
-            1050755 -2351674
+            932719 -2349900
+            1051015 -2349900
           )
         )
         (wire
@@ -612,73 +520,73 @@
       (net SCL
         (wire
           (path F.Cu 3000
-            1067500 -2334300
-            1078519 -2334300
-          )
-        )
-        (wire
-          (path F.Cu 3000
-            1078519 -2334300
-            1078519 -2309397
-            1114105 -2273811
-            1334756 -2273811
-            1338459 -2277514
-            1338459 -2289791
+            1289603 -2338647
             1330000 -2298250
           )
         )
         (wire
           (path F.Cu 3000
-            1330000 -2346500
             1259000 -2346500
+            1281750 -2346500
+            1289603 -2338647
           )
         )
         (wire
           (path F.Cu 3000
             1400000 -2404000
-            1400000 -2398861
-            1347639 -2346500
-            1330000 -2346500
+            1400000 -2409200
+            1393341 -2415859
+            1366815 -2415859
+            1289603 -2338647
           )
         )
         (wire
           (path F.Cu 3000
-            1330000 -2298250
-            1330000 -2346500
+            1056481 -2334300
+            1044367 -2346414
+            1044367 -2379268
+            1058218 -2393119
+            1212381 -2393119
+            1259000 -2346500
+          )
+        )
+        (wire
+          (path F.Cu 3000
+            1067500 -2334300
+            1056481 -2334300
           )
         )
       )
       (net SDA
         (wire
           (path F.Cu 3000
-            1251692 -2393296
-            1251692 -2337153
-            1255345 -2333500
-            1259000 -2333500
-          )
-        )
-        (wire
-          (path F.Cu 3000
+            1335328 -2290562
+            1390000 -2345234
             1390000 -2404000
-            1390000 -2409630
-            1384197 -2415433
-            1273829 -2415433
-            1251692 -2393296
           )
         )
         (wire
           (path F.Cu 3000
-            1251692 -2393296
-            1058475 -2393296
-            1043937 -2378758
-            1043937 -2334144
-            1056481 -2321600
+            1300000 -2298250
+            1307688 -2290562
+            1335328 -2290562
+          )
+        )
+        (wire
+          (path F.Cu 3000
+            1078519 -2321600
+            1078519 -2309734
+            1114442 -2273811
+            1335256 -2273811
+            1339002 -2277557
+            1339002 -2286888
+            1335328 -2290562
           )
         )
         (wire
           (path F.Cu 3000
             1067500 -2321600
-            1056481 -2321600
+            1078519 -2321600
           )
         )
         (wire
@@ -698,10 +606,10 @@
         )
         (wire
           (path F.Cu 3000
-            892500 -2220000
-            788263 -2220000
-            772019 -2236244
             772019 -2240000
+            772019 -2236244
+            788263 -2220000
+            892500 -2220000
           )
         )
       )
@@ -754,19 +662,19 @@
         )
         (wire
           (path F.Cu 3000
-            846203 -2297898
-            879783 -2297898
+            848293 -2296789
+            880892 -2296789
             881481 -2296200
           )
         )
-        (via "Via[0-1]_600:300_um" 846203 -2297898
+        (via "Via[0-1]_600:300_um" 848293 -2296789
         )
         (wire
           (path B.Cu 3000
             612819 -2240000
             612819 -2243756
-            666961 -2297898
-            846203 -2297898
+            665852 -2296789
+            848293 -2296789
           )
         )
       )
@@ -779,10 +687,10 @@
         )
         (wire
           (path F.Cu 3000
-            892500 -2308900
-            575183 -2308900
-            462819 -2421264
             462819 -2425000
+            462819 -2421244
+            575163 -2308900
+            892500 -2308900
           )
         )
       )
@@ -795,31 +703,25 @@
         )
         (wire
           (path F.Cu 3000
-            892500 -2321600
-            881481 -2321600
-          )
-        )
-        (wire
-          (path F.Cu 3000
-            881481 -2321600
-            587883 -2321600
-            488219 -2421264
             488219 -2425000
+            488219 -2421244
+            587863 -2321600
+            892500 -2321600
           )
         )
       )
       (net MIC_SD
         (wire
           (path F.Cu 3000
-            501600 -2425000
             513619 -2425000
+            513619 -2421244
+            575163 -2359700
+            892500 -2359700
           )
         )
         (wire
           (path F.Cu 3000
-            892500 -2359700
-            575183 -2359700
-            513619 -2421264
+            501600 -2425000
             513619 -2425000
           )
         )
@@ -827,9 +729,9 @@
       (net DATA_SH
         (wire
           (path F.Cu 3000
-            2171750 -2260000
-            2131875 -2260000
             2131375 -2259500
+            2171250 -2259500
+            2171750 -2260000
           )
         )
       )
