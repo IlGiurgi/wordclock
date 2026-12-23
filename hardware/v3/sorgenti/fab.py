@@ -10,7 +10,7 @@ LCSC = {  # (valore, footprint) -> codice LCSC
  ("LTR-303ALS-01", "Lite-On_LTR-303ALS-01"): "C364577",
  ("SM04B-SRSS-TB", "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"): "C160404",
  ("100nF", "C_0603_1608Metric"): "C14663",
- ("1uF", "C_0603_1608Metric"): "C29936",
+ ("1uF", "C_0603_1608Metric"): "C15849",
  ("10uF", "C_0805_2012Metric"): "C15850",
  ("100uF 16V", "CP_Elec_6.3x5.4"): "C2887276",
  ("4.7k", "R_0603_1608Metric"): "C23162",
