@@ -1,5 +1,5 @@
 # Lista componenti (BOM) e posizioni (CPL) nel formato JLCPCB
-import pcbnew, sys, csv, collections
+import math, pcbnew, sys, csv, collections
 b = pcbnew.LoadBoard(sys.argv[1]); out = sys.argv[2]
 LCSC = {  # (valore, footprint) -> codice LCSC
  ("XL-5050RGBC-2812B", "LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm"): "C2843785",
@@ -18,6 +18,17 @@ LCSC = {  # (valore, footprint) -> codice LCSC
  ("10k", "R_0603_1608Metric"): "C25804",
  ("330", "R_0603_1608Metric"): "C23138",
 }
+# Differenze fra il verso/centro del modello KiCad e quello della libreria JLCPCB,
+# controllate nell'anteprima JLCPCB: footprint -> (gradi, dx, dy) con dx, dy in mm
+# nel sistema del footprint non ruotato (x a destra, y in alto).
+CORR = {
+ "LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm": (-90, 0, 0),
+ "SOT-23-5": (180, 0, 0),
+ "SOT-223-3_TabPin2": (180, 0, 0),
+ "Lite-On_LTR-303ALS-01": (-90, 0, 0),
+ "ESP32-S3-WROOM-1": (0, 0, -3.15),                       # il -1U e' piu' corto del -1
+ "USB_C_Receptacle_HRO_TYPE-C-31-M-12": (0, 0, 1.45),
+}
 groups = collections.OrderedDict(); rows = []
 for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
     ref = fp.GetReference(); fpn = fp.GetFPID().GetLibItemName().wx_str()
@@ -25,9 +36,12 @@ for fp in sorted(b.GetFootprints(), key=lambda f: f.GetReference()):
     key = (fp.GetValue(), fpn)
     if key not in LCSC: raise SystemExit("manca codice LCSC: %s %s" % (ref, key))
     groups.setdefault(key, []).append(ref)
-    p = fp.GetPosition()
-    rows.append([ref, "%.3fmm" % pcbnew.ToMM(p.x), "%.3fmm" % -pcbnew.ToMM(p.y),
-                 "Bottom" if fp.IsFlipped() else "Top", "%.1f" % (fp.GetOrientationDegrees() % 360)])
+    p = fp.GetPosition(); ang = fp.GetOrientationDegrees()
+    drot, dx, dy = CORR.get(fpn, (0, 0, 0)); a = math.radians(ang)
+    x = pcbnew.ToMM(p.x) + dx * math.cos(a) - dy * math.sin(a)
+    y = -pcbnew.ToMM(p.y) + dx * math.sin(a) + dy * math.cos(a)
+    rows.append([ref, "%.3fmm" % x, "%.3fmm" % y,
+                 "Bottom" if fp.IsFlipped() else "Top", "%.1f" % ((ang + drot) % 360)])
 with open(out + "/wordclock2_BOM_JLCPCB.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #", "Qty"])
     for (val, fpn), refs in groups.items():
