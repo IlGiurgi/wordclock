@@ -9,10 +9,12 @@ Niente saldature, niente pila, un solo cavo USB-C dietro.
   (livello TAGLIO e livello PIEGA), `fondo_compensato.dxf` per il fondo (disegno visto da dietro).
 - `stampa3d/struttura.stl`: griglia, bordi e colonnine in un pezzo solo.
 - `kicad/`: la scheda (KiCad 7 o successivo) e l'esito dei controlli.
+- `video/`: montaggio animato (49 secondi).
 - `sorgenti/`: script che generano tutto. `immagini/`: viste del risultato.
 
 ## Scheda
-- 250 x 246 mm, 2 strati, **spessore 1,2 mm**, rame 1 oz. Tutti i componenti sul davanti: basta il montaggio "Economic".
+- 250 x 246 mm, 2 strati, **spessore 1,2 mm**, rame 1 oz. Tutti i componenti sul davanti (un lato solo). Su JLCPCB va scelto il
+  montaggio **"Standard"**: i LED e l'ESP32 non sono ammessi in quello "Economic".
 - 114 LED WS2812B compatibili (XL-5050RGBC-2812B), nello stesso ordine di oggi.
 - ESP32-S3-WROOM-1U-N8R2 saldato. È la versione con attacco per **antenna esterna**: serve un'antenna WiFi 2,4 GHz adesiva
   con connettore IPEX/U.FL (circa 0,50 $), da incollare all'interno del fondo in compensato, lontano dalla lastra.
@@ -39,6 +41,10 @@ Cavo USB-C dal caricatore 5 V 3 A, infilato nella presa della scheda attraverso 
 La stessa presa serve per programmare la scheda dal PC. Limite LED consigliato: 2500 mA.
 Non collegare la scheda a una porta USB del PC con i LED al massimo: il PC non dà abbastanza corrente.
 
+## Prezzi letti il 23/12/2026 (nessun ordine fatto)
+- Scheda, JLCPCB, spedizione esclusa: 122,26 $ con 2 schede montate e 3 nude; 154,99 $ con 5 montate.
+- Lastra, JLCCNC: alluminio 5052 con verniciatura a polvere; il prezzo lo fanno a mano in 2-4 ore dopo l'invio della richiesta.
+
 ## Lastra
 - Alluminio 1 mm, 320 x 320 mm, una piega a 90° in alto verso il retro (bordo da 16 mm, largo 298 mm), raggio interno 1 mm.
   Ai lati della piega due taglietti da 1 x 3 mm.
@@ -62,4 +68,4 @@ Quello attuale NON funziona su questa scheda: va adattato all'ESP32-S3 (pin, LED
 
 ## Non ancora provato
 Nessun prototipo è stato costruito. Prima di ordinare in quantità conviene montarne uno.
-La rotazione dei componenti va controllata nell'anteprima di JLCPCB prima dell'ordine.
+Orientamento di LED, chip e connettori controllato nell'anteprima JLCPCB il 23/12/2026 (correzioni in `sorgenti/fab.py`).
