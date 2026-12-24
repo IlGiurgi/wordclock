@@ -27,3 +27,7 @@ Primi 0,6 mm bianchi (diffusore), poi nero.
 - Sporgenza reale di dadi e saldature (sede: 11 mm di diametro, 4 mm di profondita').
 - Spazio fra lamiera e listelli: dai modelli circa 14 mm, griglia e scheda ne usano 11,8.
 - Uscita del cavo USB-C in basso a destra (vista dal davanti) nella cornice di oggi.
+
+## Prezzo JLCPCB (25/12/2026, spedizione esclusa)
+124,51 $: 5 schede di cui 2 montate, 1,2 mm, finitura LeadFree HASL, montaggio Standard, 16 componenti su 16 disponibili.
+Verso di tutti i chip e connettori controllato nell'anteprima JLCPCB. Nessun ordine fatto.
