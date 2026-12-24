@@ -27,6 +27,8 @@ CORR = {
  "SOT-23-5": (180, 0, 0),
  "SOT-223-3_TabPin2": (180, 0, 0),
  "Lite-On_LTR-303ALS-01": (-90, 0, 0),
+ "TSSOP-14_4.4x5mm_P0.65mm": (-90, 0, 0),
+ "JST_PH_S3B-PH-SM4-TB_1x03-1MP_P2.00mm_Horizontal": (180, 0, 0),
  "ESP32-S3-WROOM-1": (0, 0, -3.15),                       # il -1U e' piu' corto del -1
  "USB_C_Receptacle_HRO_TYPE-C-31-M-12": (0, 0, 1.45),
 }
