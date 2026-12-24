@@ -1,0 +1,1440 @@
+** Drc report for out/wc2_routed.kicad_pcb **
+** Created on 2026-12-24 23:15:17 **
+
+** Found 437 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.7206 mm, 53.5500 mm): Line on F.Silkscreen
+    @(141.5800 mm, 53.2600 mm): Reference 'LED95'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.4394 mm, 64.6100 mm): Line on F.Silkscreen
+    @(141.5800 mm, 64.9000 mm): Reference 'LED82'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.3006 mm, 53.5500 mm): Line on F.Silkscreen
+    @(158.1600 mm, 53.2600 mm): Reference 'LED96'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.9000 mm, 64.9000 mm): Reference 'LED78'
+    @(207.7594 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 53.2600 mm): Reference 'LED97'
+    @(174.8806 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 53.2600 mm): Reference 'LED98'
+    @(191.4606 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 64.9000 mm): Reference 'LED79'
+    @(191.1794 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.5994 mm, 64.6100 mm): Line on F.Silkscreen
+    @(174.7400 mm, 64.9000 mm): Reference 'LED80'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.9000 mm, 90.5400 mm): Reference 'LED77'
+    @(208.0406 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.9000 mm, 102.1800 mm): Reference 'LED56'
+    @(207.7594 mm, 101.8900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 90.5400 mm): Reference 'LED75'
+    @(174.8806 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 102.1800 mm): Reference 'LED58'
+    @(174.5994 mm, 101.8900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.1794 mm, 101.8900 mm): Line on F.Silkscreen
+    @(191.3200 mm, 102.1800 mm): Reference 'LED57'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 90.5400 mm): Reference 'LED76'
+    @(191.4606 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.1600 mm, 90.5400 mm): Reference 'LED74'
+    @(158.3006 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.7206 mm, 90.8300 mm): Line on F.Silkscreen
+    @(141.5800 mm, 90.5400 mm): Reference 'LED73'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.5800 mm, 102.1800 mm): Reference 'LED60'
+    @(141.4394 mm, 101.8900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.0194 mm, 101.8900 mm): Line on F.Silkscreen
+    @(158.1600 mm, 102.1800 mm): Reference 'LED59'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 64.9000 mm): Reference 'LED84'
+    @(108.2794 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 64.9000 mm): Reference 'LED83'
+    @(124.8594 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(124.8594 mm, 101.8900 mm): Line on F.Silkscreen
+    @(125.0000 mm, 102.1800 mm): Reference 'LED61'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.1600 mm, 64.9000 mm): Reference 'LED81'
+    @(158.0194 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.5606 mm, 90.8300 mm): Line on F.Silkscreen
+    @(108.4200 mm, 90.5400 mm): Reference 'LED71'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 102.1800 mm): Reference 'LED62'
+    @(108.2794 mm, 101.8900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 90.5400 mm): Reference 'LED72'
+    @(125.1406 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.1194 mm, 27.3300 mm): Line on F.Silkscreen
+    @(75.2600 mm, 27.6200 mm): Reference 'LED108'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 27.6200 mm): Reference 'LED109'
+    @(58.5394 mm, 27.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 27.6200 mm): Reference 'LED110'
+    @(41.9594 mm, 27.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 64.9000 mm): Reference 'LED87'
+    @(58.5394 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(41.9594 mm, 64.6100 mm): Line on F.Silkscreen
+    @(42.1000 mm, 64.9000 mm): Reference 'LED88'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 53.2600 mm): Reference 'LED89'
+    @(42.2406 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.1194 mm, 64.6100 mm): Line on F.Silkscreen
+    @(75.2600 mm, 64.9000 mm): Reference 'LED86'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 53.2600 mm): Reference 'LED90'
+    @(58.8206 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.8400 mm, 90.5400 mm): Reference 'LED70'
+    @(91.9806 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.8400 mm, 64.9000 mm): Reference 'LED85'
+    @(91.6994 mm, 64.6100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.4006 mm, 53.5500 mm): Line on F.Silkscreen
+    @(75.2600 mm, 53.2600 mm): Reference 'LED91'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.8400 mm, 53.2600 mm): Reference 'LED92'
+    @(91.9806 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 90.5400 mm): Reference 'LED68'
+    @(58.8206 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.8400 mm, 102.1800 mm): Reference 'LED63'
+    @(91.6994 mm, 101.8900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(41.9594 mm, 101.8900 mm): Line on F.Silkscreen
+    @(42.1000 mm, 102.1800 mm): Reference 'LED66'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 90.5400 mm): Reference 'LED67'
+    @(42.2406 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 102.1800 mm): Reference 'LED65'
+    @(58.5394 mm, 101.8900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.1194 mm, 101.8900 mm): Line on F.Silkscreen
+    @(75.2600 mm, 102.1800 mm): Reference 'LED64'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.2600 mm, 90.5400 mm): Reference 'LED69'
+    @(75.4006 mm, 90.8300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.9000 mm, 27.6200 mm): Reference 'LED100'
+    @(207.7594 mm, 27.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.1794 mm, 27.3300 mm): Line on F.Silkscreen
+    @(191.3200 mm, 27.6200 mm): Reference 'LED101'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.0194 mm, 27.3300 mm): Line on F.Silkscreen
+    @(158.1600 mm, 27.6200 mm): Reference 'LED103'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.9000 mm, 53.2600 mm): Reference 'LED99'
+    @(208.0406 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 27.6200 mm): Reference 'LED102'
+    @(174.5994 mm, 27.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 27.6200 mm): Reference 'LED106'
+    @(108.2794 mm, 27.3300 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.6994 mm, 27.3300 mm): Line on F.Silkscreen
+    @(91.8400 mm, 27.6200 mm): Reference 'LED107'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 53.2600 mm): Reference 'LED94'
+    @(125.1406 mm, 53.5500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(124.8594 mm, 27.3300 mm): Line on F.Silkscreen
+    @(125.0000 mm, 27.6200 mm): Reference 'LED105'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.4394 mm, 27.3300 mm): Line on F.Silkscreen
+    @(141.5800 mm, 27.6200 mm): Reference 'LED104'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.5606 mm, 53.5500 mm): Line on F.Silkscreen
+    @(108.4200 mm, 53.2600 mm): Reference 'LED93'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.2600 mm, 127.8200 mm): Reference 'LED47'
+    @(75.4006 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 127.8200 mm): Reference 'LED46'
+    @(58.8206 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 139.4600 mm): Reference 'LED43'
+    @(58.5394 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.2600 mm, 139.4600 mm): Reference 'LED42'
+    @(75.1194 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.6994 mm, 139.1700 mm): Line on F.Silkscreen
+    @(91.8400 mm, 139.4600 mm): Reference 'LED41'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.8400 mm, 127.8200 mm): Reference 'LED48'
+    @(91.9806 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 165.1000 mm): Reference 'LED24'
+    @(58.8206 mm, 165.3900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.9806 mm, 165.3900 mm): Line on F.Silkscreen
+    @(91.8400 mm, 165.1000 mm): Reference 'LED26'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 127.8200 mm): Reference 'LED45'
+    @(42.2406 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 139.4600 mm): Reference 'LED44'
+    @(41.9594 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 127.8200 mm): Reference 'LED50'
+    @(125.1406 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 127.8200 mm): Reference 'LED49'
+    @(108.5606 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.5800 mm, 139.4600 mm): Reference 'LED38'
+    @(141.4394 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.7206 mm, 128.1100 mm): Line on F.Silkscreen
+    @(141.5800 mm, 127.8200 mm): Reference 'LED51'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 165.1000 mm): Reference 'LED31'
+    @(174.8806 mm, 165.3900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.7206 mm, 165.3900 mm): Line on F.Silkscreen
+    @(141.5800 mm, 165.1000 mm): Reference 'LED29'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.2794 mm, 176.4500 mm): Line on F.Silkscreen
+    @(108.4200 mm, 176.7400 mm): Reference 'LED18'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 176.7400 mm): Reference 'LED17'
+    @(124.8594 mm, 176.4500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 202.3800 mm): Reference 'LED5'
+    @(108.5606 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 202.3800 mm): Reference 'LED6'
+    @(125.1406 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 165.1000 mm): Reference 'LED28'
+    @(125.1406 mm, 165.3900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 165.1000 mm): Reference 'LED27'
+    @(108.5606 mm, 165.3900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(125.0000 mm, 139.4600 mm): Reference 'LED39'
+    @(124.8594 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(108.4200 mm, 139.4600 mm): Reference 'LED40'
+    @(108.2794 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.7594 mm, 139.1700 mm): Line on F.Silkscreen
+    @(207.9000 mm, 139.4600 mm): Reference 'LED34'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(208.0406 mm, 128.1100 mm): Line on F.Silkscreen
+    @(207.9000 mm, 127.8200 mm): Reference 'LED55'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(208.0406 mm, 165.3900 mm): Line on F.Silkscreen
+    @(207.9000 mm, 165.1000 mm): Reference 'LED33'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 165.1000 mm): Reference 'LED32'
+    @(191.4606 mm, 165.3900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.0194 mm, 139.1700 mm): Line on F.Silkscreen
+    @(158.1600 mm, 139.4600 mm): Reference 'LED37'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.1600 mm, 127.8200 mm): Reference 'LED52'
+    @(158.3006 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.1794 mm, 139.1700 mm): Line on F.Silkscreen
+    @(191.3200 mm, 139.4600 mm): Reference 'LED35'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 127.8200 mm): Reference 'LED54'
+    @(191.4606 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.3006 mm, 165.3900 mm): Line on F.Silkscreen
+    @(158.1600 mm, 165.1000 mm): Reference 'LED30'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 139.4600 mm): Reference 'LED36'
+    @(174.5994 mm, 139.1700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 127.8200 mm): Reference 'LED53'
+    @(174.8806 mm, 128.1100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 176.7400 mm): Reference 'LED22'
+    @(41.9594 mm, 176.4500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.1000 mm, 165.1000 mm): Reference 'LED23'
+    @(42.2406 mm, 165.3900 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.6800 mm, 202.3800 mm): Reference 'LED2'
+    @(58.8206 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(42.2406 mm, 202.6700 mm): Line on F.Silkscreen
+    @(42.1000 mm, 202.3800 mm): Reference 'LED1'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.4006 mm, 165.3900 mm): Line on F.Silkscreen
+    @(75.2600 mm, 165.1000 mm): Reference 'LED25'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.1194 mm, 176.4500 mm): Line on F.Silkscreen
+    @(75.2600 mm, 176.7400 mm): Reference 'LED20'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.6994 mm, 176.4500 mm): Line on F.Silkscreen
+    @(91.8400 mm, 176.7400 mm): Reference 'LED19'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(58.5394 mm, 176.4500 mm): Line on F.Silkscreen
+    @(58.6800 mm, 176.7400 mm): Reference 'LED21'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(91.8400 mm, 202.3800 mm): Reference 'LED4'
+    @(91.9806 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(75.2600 mm, 202.3800 mm): Reference 'LED3'
+    @(75.4006 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 176.7400 mm): Reference 'LED13'
+    @(191.1794 mm, 176.4500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.7594 mm, 176.4500 mm): Line on F.Silkscreen
+    @(207.9000 mm, 176.7400 mm): Reference 'LED12'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.8806 mm, 202.6700 mm): Line on F.Silkscreen
+    @(174.7400 mm, 202.3800 mm): Reference 'LED9'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(191.3200 mm, 202.3800 mm): Reference 'LED10'
+    @(191.4606 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.1600 mm, 176.7400 mm): Reference 'LED15'
+    @(158.0194 mm, 176.4500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(158.3006 mm, 202.6700 mm): Line on F.Silkscreen
+    @(158.1600 mm, 202.3800 mm): Reference 'LED8'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(174.7400 mm, 176.7400 mm): Reference 'LED14'
+    @(174.5994 mm, 176.4500 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(207.9000 mm, 202.3800 mm): Reference 'LED11'
+    @(208.0406 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(145.0000 mm, 217.3200 mm): Reference 'C9'
+    @(148.8500 mm, 216.9100 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.4394 mm, 176.4500 mm): Line on F.Silkscreen
+    @(141.5800 mm, 176.7400 mm): Reference 'LED16'
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(141.5800 mm, 202.3800 mm): Reference 'LED7'
+    @(141.7206 mm, 202.6700 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.5000 mm, 223.1700 mm): Reference 'C5'
+    @(111.5387 mm, 222.9350 mm): Line on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; Severity: warning
+    @(111.3594 mm, 217.9100 mm): Line on F.Silkscreen
+    @(111.5000 mm, 218.3700 mm): Reference 'R4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 27.6200 mm): Reference 'LED101'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 127.8200 mm): Reference 'LED46'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(27.3000 mm, 190.0000 mm): Reference 'J6'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 165.1000 mm): Reference 'LED31'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 90.5400 mm): Reference 'LED77'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(81.7700 mm, 224.0000 mm): Reference 'C13'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 165.1000 mm): Reference 'LED33'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 53.2600 mm): Reference 'LED97'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 176.7400 mm): Reference 'LED18'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 27.6200 mm): Reference 'LED100'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 139.4600 mm): Reference 'LED39'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 53.2600 mm): Reference 'LED98'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 165.1000 mm): Reference 'LED25'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 176.7400 mm): Reference 'LED13'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 127.8200 mm): Reference 'LED45'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 139.4600 mm): Reference 'LED38'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 27.6200 mm): Reference 'LED109'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 202.3800 mm): Reference 'LED8'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 53.2600 mm): Reference 'LED94'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 176.7400 mm): Reference 'LED22'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 202.3800 mm): Reference 'LED4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 64.9000 mm): Reference 'LED82'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 165.1000 mm): Reference 'LED23'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 64.9000 mm): Reference 'LED87'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 90.5400 mm): Reference 'LED74'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 127.8200 mm): Reference 'LED48'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 139.4600 mm): Reference 'LED34'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 202.3800 mm): Reference 'LED2'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 102.1800 mm): Reference 'LED60'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 64.9000 mm): Reference 'LED78'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 165.1000 mm): Reference 'LED32'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 139.4600 mm): Reference 'LED43'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 27.6200 mm): Reference 'LED106'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 127.8200 mm): Reference 'LED47'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(111.8000 mm, 220.5200 mm): Reference 'C6'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 53.2600 mm): Reference 'LED89'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 27.6200 mm): Reference 'LED105'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 64.9000 mm): Reference 'LED84'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 64.9000 mm): Reference 'LED85'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(111.5000 mm, 218.3700 mm): Reference 'R4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 90.5400 mm): Reference 'LED70'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 139.4600 mm): Reference 'LED35'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 53.2600 mm): Reference 'LED99'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 176.7400 mm): Reference 'LED16'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 90.5400 mm): Reference 'LED75'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 64.9000 mm): Reference 'LED80'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 176.7400 mm): Reference 'LED20'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 165.1000 mm): Reference 'LED24'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 27.6200 mm): Reference 'LED110'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 53.2600 mm): Reference 'LED95'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 64.9000 mm): Reference 'LED83'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 53.2600 mm): Reference 'LED90'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 53.2600 mm): Reference 'LED91'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 53.2600 mm): Reference 'LED92'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 202.3800 mm): Reference 'LED3'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 165.1000 mm): Reference 'LED29'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 165.1000 mm): Reference 'LED28'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 27.6200 mm): Reference 'LED108'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 127.8200 mm): Reference 'LED55'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 90.5400 mm): Reference 'LED68'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 90.5400 mm): Reference 'LED73'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 102.1800 mm): Reference 'LED61'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 53.2600 mm): Reference 'LED96'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 27.6200 mm): Reference 'LED102'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 53.2600 mm): Reference 'LED93'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 202.3800 mm): Reference 'LED10'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 176.7400 mm): Reference 'LED21'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 176.7400 mm): Reference 'LED17'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 127.8200 mm): Reference 'LED54'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 176.7400 mm): Reference 'LED15'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 102.1800 mm): Reference 'LED64'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 202.3800 mm): Reference 'LED5'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 139.4600 mm): Reference 'LED44'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 127.8200 mm): Reference 'LED50'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 202.3800 mm): Reference 'LED6'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 90.5400 mm): Reference 'LED71'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 102.1800 mm): Reference 'LED66'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(27.3000 mm, 40.0000 mm): Reference 'J7'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 165.1000 mm): Reference 'LED27'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 64.9000 mm): Reference 'LED81'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 102.1800 mm): Reference 'LED62'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 102.1800 mm): Reference 'LED57'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 176.7400 mm): Reference 'LED14'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 202.3800 mm): Reference 'LED7'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 165.1000 mm): Reference 'LED30'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 90.5400 mm): Reference 'LED67'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 127.8200 mm): Reference 'LED49'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 139.4600 mm): Reference 'LED42'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 102.1800 mm): Reference 'LED63'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(222.7000 mm, 40.0000 mm): Reference 'J8'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(125.0000 mm, 90.5400 mm): Reference 'LED72'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 176.7400 mm): Reference 'LED19'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 64.9000 mm): Reference 'LED79'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 139.4600 mm): Reference 'LED41'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 139.4600 mm): Reference 'LED37'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 139.4600 mm): Reference 'LED36'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 27.6200 mm): Reference 'LED103'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 127.8200 mm): Reference 'LED52'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 64.9000 mm): Reference 'LED86'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 127.8200 mm): Reference 'LED53'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(222.7000 mm, 190.0000 mm): Reference 'J9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 202.3800 mm): Reference 'LED11'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 127.8200 mm): Reference 'LED51'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 27.6200 mm): Reference 'LED107'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 202.3800 mm): Reference 'LED1'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(108.4200 mm, 139.4600 mm): Reference 'LED40'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(42.1000 mm, 64.9000 mm): Reference 'LED88'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(91.8400 mm, 165.1000 mm): Reference 'LED26'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(141.5800 mm, 27.6200 mm): Reference 'LED104'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 176.7400 mm): Reference 'LED12'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(58.6800 mm, 102.1800 mm): Reference 'LED65'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 202.3800 mm): Reference 'LED9'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(158.1600 mm, 102.1800 mm): Reference 'LED59'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(147.0000 mm, 218.0000 mm): Reference 'U4'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(174.7400 mm, 102.1800 mm): Reference 'LED58'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(75.2600 mm, 90.5400 mm): Reference 'LED69'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(191.3200 mm, 90.5400 mm): Reference 'LED76'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(111.5000 mm, 223.1700 mm): Reference 'C5'
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; Severity: warning
+    @(207.9000 mm, 102.1800 mm): Reference 'LED56'
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 54.0600 mm): Footprint C193
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 54.0600 mm): Footprint C195
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 101.3800 mm): Footprint C160
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 31.1200 mm): Footprint LED101
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 175.9400 mm): Footprint C115
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 124.3200 mm): Footprint LED46
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 203.1800 mm): Footprint C106
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.5000 mm, 190.0000 mm): Footprint J6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(78.0000 mm, 226.0000 mm): Footprint U5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 91.3400 mm): Footprint C169
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 161.6000 mm): Footprint LED31
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 128.6200 mm): Footprint C150
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 87.0400 mm): Footprint LED77
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(83.2000 mm, 224.0000 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 161.6000 mm): Footprint LED33
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(154.2000 mm, 227.7500 mm): Footprint R5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 49.7600 mm): Footprint LED97
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 26.8200 mm): Footprint C208
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 180.2400 mm): Footprint LED18
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 31.1200 mm): Footprint LED100
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 142.9600 mm): Footprint LED39
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 64.1000 mm): Footprint C179
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 101.3800 mm): Footprint C162
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 49.7600 mm): Footprint LED98
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 161.6000 mm): Footprint LED25
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 180.2400 mm): Footprint LED13
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 124.3200 mm): Footprint LED45
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 142.9600 mm): Footprint LED38
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 128.6200 mm): Footprint C155
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 31.1200 mm): Footprint LED109
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.0000 mm, 207.2000 mm): Footprint C2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 198.8800 mm): Footprint LED8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 138.6600 mm): Footprint C141
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 49.7600 mm): Footprint LED94
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 26.8200 mm): Footprint C203
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 175.9400 mm): Footprint C121
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 180.2400 mm): Footprint LED22
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 138.6600 mm): Footprint C135
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 198.8800 mm): Footprint LED4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(225.0000 mm, 215.0000 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 64.1000 mm): Footprint C178
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 128.6200 mm): Footprint C154
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 64.1000 mm): Footprint C185
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 91.3400 mm): Footprint C167
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 165.9000 mm): Footprint C129
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 68.4000 mm): Footprint LED82
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 203.1800 mm): Footprint C107
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 26.8200 mm): Footprint C209
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 138.6600 mm): Footprint C138
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 161.6000 mm): Footprint LED23
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 165.9000 mm): Footprint C133
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 64.1000 mm): Footprint C180
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 68.4000 mm): Footprint LED87
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 87.0400 mm): Footprint LED74
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 101.3800 mm): Footprint C159
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.5500 mm, 190.0000 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(50.3900 mm, 189.5600 mm): Footprint H7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(138.5000 mm, 230.4000 mm): Footprint J2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 175.9400 mm): Footprint C119
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(147.0000 mm, 208.4000 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(55.0000 mm, 212.0000 mm): Footprint J4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 26.8200 mm): Footprint C201
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 124.3200 mm): Footprint LED48
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 64.1000 mm): Footprint C182
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 142.9600 mm): Footprint LED34
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 198.8800 mm): Footprint LED2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 105.6800 mm): Footprint LED60
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 175.9400 mm): Footprint C112
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 54.0600 mm): Footprint C196
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 68.4000 mm): Footprint LED78
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 161.6000 mm): Footprint LED32
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 165.9000 mm): Footprint C123
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 101.3800 mm): Footprint C163
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(221.4500 mm, 190.0000 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(177.5000 mm, 215.0000 mm): Footprint C11
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 165.9000 mm): Footprint C125
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 128.6200 mm): Footprint C152
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 142.9600 mm): Footprint LED43
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 165.9000 mm): Footprint C130
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 31.1200 mm): Footprint LED106
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 175.9400 mm): Footprint C120
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 101.3800 mm): Footprint C164
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 124.3200 mm): Footprint LED47
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 165.9000 mm): Footprint C131
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(111.8000 mm, 222.2000 mm): Footprint C6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 138.6600 mm): Footprint C136
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 138.6600 mm): Footprint C140
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 26.8200 mm): Footprint C205
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 49.7600 mm): Footprint LED89
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 31.1200 mm): Footprint LED105
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 203.1800 mm): Footprint C101
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 138.6600 mm): Footprint C142
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 91.3400 mm): Footprint C171
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 138.6600 mm): Footprint C134
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 64.1000 mm): Footprint C188
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 165.9000 mm): Footprint C127
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(47.0000 mm, 211.5000 mm): Footprint U2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(111.5000 mm, 217.4000 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 138.6600 mm): Footprint C143
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 68.4000 mm): Footprint LED84
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 175.9400 mm): Footprint C122
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 68.4000 mm): Footprint LED85
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(111.5000 mm, 219.8000 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 87.0400 mm): Footprint LED70
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 165.9000 mm): Footprint C124
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 128.6200 mm): Footprint C146
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 142.9600 mm): Footprint LED35
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(145.0000 mm, 219.0000 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 128.6200 mm): Footprint C151
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 49.7600 mm): Footprint LED99
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 175.9400 mm): Footprint C116
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 101.3800 mm): Footprint C157
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(40.0000 mm, 230.5000 mm): Footprint J3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 180.2400 mm): Footprint LED16
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 203.1800 mm): Footprint C108
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 54.0600 mm): Footprint C191
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(199.6100 mm, 40.4400 mm): Footprint H6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 87.0400 mm): Footprint LED75
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 175.9400 mm): Footprint C118
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 91.3400 mm): Footprint C176
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(164.0000 mm, 226.5000 mm): Footprint J1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 68.4000 mm): Footprint LED80
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 180.2400 mm): Footprint LED20
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 161.6000 mm): Footprint LED24
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 31.1200 mm): Footprint LED110
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 49.7600 mm): Footprint LED95
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 68.4000 mm): Footprint LED83
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 49.7600 mm): Footprint LED90
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 91.3400 mm): Footprint C173
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 49.7600 mm): Footprint LED91
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 49.7600 mm): Footprint LED92
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 101.3800 mm): Footprint C156
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 198.8800 mm): Footprint LED3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 161.6000 mm): Footprint LED29
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 161.6000 mm): Footprint LED28
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 31.1200 mm): Footprint LED108
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 124.3200 mm): Footprint LED55
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 87.0400 mm): Footprint LED68
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(123.5000 mm, 228.8000 mm): Footprint J10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(98.0000 mm, 221.2500 mm): Footprint U1
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 87.0400 mm): Footprint LED73
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 105.6800 mm): Footprint LED61
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 64.1000 mm): Footprint C183
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 203.1800 mm): Footprint C104
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(201.5000 mm, 215.0000 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 49.7600 mm): Footprint LED96
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 31.1200 mm): Footprint LED102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 49.7600 mm): Footprint LED93
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 203.1800 mm): Footprint C109
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 198.8800 mm): Footprint LED10
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 180.2400 mm): Footprint LED21
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(225.0000 mm, 15.0000 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 175.9400 mm): Footprint C114
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 180.2400 mm): Footprint LED17
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 91.3400 mm): Footprint C170
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 128.6200 mm): Footprint C145
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 124.3200 mm): Footprint LED54
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(133.0000 mm, 217.0000 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 26.8200 mm): Footprint C210
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 101.3800 mm): Footprint C161
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 101.3800 mm): Footprint C165
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 180.2400 mm): Footprint LED15
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 105.6800 mm): Footprint LED64
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 54.0600 mm): Footprint C199
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 198.8800 mm): Footprint LED5
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 142.9600 mm): Footprint LED44
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 124.3200 mm): Footprint LED50
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 198.8800 mm): Footprint LED6
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 175.9400 mm): Footprint C117
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 87.0400 mm): Footprint LED71
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 105.6800 mm): Footprint LED66
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(21.5000 mm, 40.0000 mm): Footprint J7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 203.1800 mm): Footprint C102
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 26.8200 mm): Footprint C206
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 161.6000 mm): Footprint LED27
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 68.4000 mm): Footprint LED81
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 105.6800 mm): Footprint LED62
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(191.3200 mm, 105.6800 mm): Footprint LED57
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(174.7400 mm, 180.2400 mm): Footprint LED14
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 198.8800 mm): Footprint LED7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 165.9000 mm): Footprint C126
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(121.0000 mm, 219.0000 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.5000 mm, 214.5000 mm): Footprint C3
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(28.5500 mm, 40.0000 mm): Footprint R12
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(58.6800 mm, 64.1000 mm): Footprint C187
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 161.6000 mm): Footprint LED30
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(42.1000 mm, 87.0400 mm): Footprint LED67
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 26.8200 mm): Footprint C207
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(108.4200 mm, 124.3200 mm): Footprint LED49
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 91.3400 mm): Footprint C177
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 142.9600 mm): Footprint LED42
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(207.9000 mm, 26.8200 mm): Footprint C200
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(91.8400 mm, 105.6800 mm): Footprint LED63
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(189.5000 mm, 215.0000 mm): Footprint C4
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(125.0000 mm, 54.0600 mm): Footprint C194
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(158.1600 mm, 138.6600 mm): Footprint C137
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(228.5000 mm, 40.0000 mm): Footprint J8
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(75.2600 mm, 203.1800 mm): Footprint C103
+[lib_footprint_issues]: The current configuration does not include the library ''.
+    Local override; Severity: warning
+    @(141.5800 mm, 26.8200 mm): Footprint C204
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(167.2000 mm, 219.5000 mm): Line on Edge.Cuts
+    @(166.0000 mm, 231.2000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(167.2000 mm, 219.5000 mm): Line on Edge.Cuts
+    @(166.0000 mm, 221.8000 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(167.2000 mm, 234.0000 mm): Line on Edge.Cuts
+    @(107.2000 mm, 234.1500 mm): Line on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; Severity: warning
+    @(167.2000 mm, 234.0000 mm): Line on Edge.Cuts
+    @(88.8000 mm, 234.1500 mm): Line on F.Silkscreen
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(78.0000 mm, 226.0000 mm): Footprint U5
+    @(98.0000 mm, 221.2500 mm): Footprint U1
+[courtyards_overlap]: Courtyards overlap
+    Rule: board setup constraints courtyard; Severity: error
+    @(123.5000 mm, 228.8000 mm): Footprint J10
+    @(98.0000 mm, 221.2500 mm): Footprint U1
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** End of Report **
