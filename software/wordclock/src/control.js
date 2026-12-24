@@ -97,8 +97,8 @@
   }
 
   // The LEDs give light in proportion to the value, a screen does not.
-  const eye = (v) => Math.round(255 * Math.pow(v / 255, 1 / 2.6));
-  const eyeColor = (hex) => 'rgb(' + hexToRgb('#' + hex).map(eye).join(',') + ')';
+  const eye = (v) => 255 * Math.pow(v / 255, 1 / 2.6);
+  const eyeColor = (hex) => 'rgb(' + hexToRgb('#' + hex).map((v) => Math.round(eye(v))).join(',') + ')';
 
   function scaled(hex, share) {
     return '#' + hexToRgb(hex).map((v) => two(Math.round(v * share).toString(16))).join('');
@@ -231,7 +231,8 @@
     Array.from($('ctlGrid').children).forEach((cell, i) => (cell.textContent = text[i]));
   }
 
-  // Paints a frame: 114 colors as hex, letters first, then the corners.
+  // Paints a frame: 114 colors as hex, letters first, then the corners. The
+  // fractions of the LED levels may follow, in the same order.
   function paintFrame(hex) {
     if (!shown.length) {
       shown = Array.from($('ctlGrid').children).concat(Array.from(document.querySelectorAll('.dot')))
@@ -239,14 +240,17 @@
     }
     shown.forEach((led, i) => {
       const px = hex.substr(i * 6, 6);
-      if (px === led.hex) {
+      const part = hex.substr(684 + i * 6, 6) || '000000';
+      if (px + part === led.hex) {
         return;
       }
-      led.hex = px;
-      const rgb = hexToRgb('#' + px).map(eye);
+      led.hex = px + part;
+      const parts = hexToRgb('#' + part);
+      const rgb = hexToRgb('#' + px).map((v, c) => eye(v + parts[c] / 256));
       const max = Math.max(...rgb);
-      led.cell.classList.toggle('on', max > 0);
-      if (max > 0) {
+      const on = max > eye(0.2);
+      led.cell.classList.toggle('on', on);
+      if (on) {
         // The faintest ones stay readable on a screen.
         const lift = Math.max(1, 80 / max);
         led.cell.style.setProperty('--px', 'rgb(' + rgb.map((v) => Math.round(v * lift)).join(',') + ')');
@@ -255,7 +259,7 @@
   }
 
   function gotFrame(hex) {
-    if (hex.length === 684) {
+    if (hex.length === 684 || hex.length === 1368) {
       frame = hex;
       if (!draft) {
         paintFrame(hex);

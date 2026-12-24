@@ -6,6 +6,7 @@
 
 #include "BrightnessController.h"
 #include "ClockFace.h"
+#include "FineColor.h"
 #include "nodo.h"
 
 // The pin to control the matrix
@@ -33,6 +34,9 @@
 
 // Frame interval of the lighting effects and animations, in ms.
 #define EFFECT_FRAME_INTERVAL 40
+// Frame interval while in-between levels are shown by dithering, in ms. A
+// frame takes 3.5 ms to send, and slower frames would be seen blinking.
+#define DITHER_FRAME_INTERVAL 6
 
 // Typical WS2812 draw for one color channel at full duty, in mA.
 #ifndef LED_CHANNEL_MILLIAMPS
@@ -150,7 +154,9 @@ public:
 
   // Appends what the LEDs show, before night and current dimming: the 110
   // letters row by row from the top left, then the corners clockwise from
-  // the top left, 6 hex digits each.
+  // the top left, 6 hex digits each. When the LEDs show levels in between,
+  // the fractions follow in the same order: 2 hex digits per channel, in
+  // 1/256 of a level.
   void frameHex(String &out);
 
   // Brightness of the night mode in percent, 100 when it is not active.
@@ -169,7 +175,21 @@ private:
   void _mapColumns();
 
   // Color of a lit pixel, with the current effect applied.
-  RgbColor _litColor(uint16_t index);
+  FineColor _litColor(uint16_t index);
+
+  // Sets a pixel of the clock to a color in between the LED levels. The LED
+  // buffer gets the nearest one.
+  void _setFine(uint16_t index, const FineColor &color);
+  // Color of a pixel, with the levels in between if it was set by _setFine().
+  FineColor _getFine(uint16_t index);
+  // Whether effects or fades of the clock are moving the colors.
+  bool _isFineMoving();
+  // Last color given to _setFine() for each pixel.
+  std::vector<FineColor> _fine;
+  unsigned long _ditherMs = 0;
+  uint8_t _ditherFrame = 0;
+  // Whether the last frame sent held dithered levels.
+  bool _dithered = false;
 
   // Recolors the lit pixels for the current effect frame.
   void _renderEffect();
@@ -191,8 +211,8 @@ private:
   // Start and end color of each pixel during a fade. Kept here so the fade
   // callbacks only capture the pixel index and fit in std::function without
   // a heap allocation: a fade used to allocate once per pixel.
-  std::vector<RgbColor> _fadeFrom;
-  std::vector<RgbColor> _fadeTo;
+  std::vector<FineColor> _fadeFrom;
+  std::vector<FineColor> _fadeTo;
 
   // To know which pixels to turn on and off, one needs to know which letter
   // matches which LED, and the orientation of the display. This is the job

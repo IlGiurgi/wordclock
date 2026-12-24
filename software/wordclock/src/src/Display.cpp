@@ -18,6 +18,7 @@ void Display::setup()
 {
   _mode = CLOCK;
   _pixels.Begin();
+  _fine.resize(_pixels.PixelCount());
   _brightnessController.setup();
   _mapColumns();
 }
@@ -79,9 +80,43 @@ void Display::loop()
   _show();
 }
 
+bool Display::_isFineMoving()
+{
+  return _mode == CLOCK && !_bootAnimations.IsAnimating() &&
+         ((_effect != EFFECT_NONE && !_off) || _animations.IsAnimating());
+}
+
+void Display::_setFine(uint16_t index, const FineColor &color)
+{
+  _fine[index] = color;
+  _pixels.SetPixelColor(index, RgbColor(FineColor::round(color.r), FineColor::round(color.g), FineColor::round(color.b)));
+}
+
+FineColor Display::_getFine(uint16_t index)
+{
+  const RgbColor color = _pixels.GetPixelColor(index);
+  const FineColor &fine = _fine[index];
+  // Other modes write the LED buffer directly: the fine color is then stale.
+  if (FineColor::round(fine.r) == color.R && FineColor::round(fine.g) == color.G && FineColor::round(fine.b) == color.B)
+  {
+    return fine;
+  }
+  return FineColor(color.R << 8, color.G << 8, color.B << 8);
+}
+
 void Display::_show()
 {
-  if (!_pixels.IsDirty())
+  const bool fine = _isFineMoving();
+  if (fine)
+  {
+    if (millis() - _ditherMs < DITHER_FRAME_INTERVAL)
+    {
+      return;
+    }
+    _ditherMs = millis();
+  }
+  // After dithering, the plain colors must be sent once more.
+  else if (!_pixels.IsDirty() && !_dithered)
   {
     return;
   }
@@ -108,24 +143,43 @@ void Display::_show()
     numerator *= _nightPercent;
     denominator *= 100;
   }
-  if (numerator == denominator)
+  if (!fine && numerator == denominator)
   {
+    _dithered = false;
     _pixels.Show();
     return;
   }
 
   // Send a scaled copy, then restore the unscaled colors: animations and fades
   // read the buffer back and must not compound the scaling.
+  const bool dirty = _pixels.IsDirty();
+  bool dithered = false;
   _unscaled.resize(count);
+  _ditherFrame++;
   for (uint16_t index = 0; index < count; index++)
   {
     RgbColor color = _pixels.GetPixelColor(index);
     _unscaled[index] = color;
-    _pixels.SetPixelColor(index, RgbColor(color.R * numerator / denominator,
-                                          color.G * numerator / denominator,
-                                          color.B * numerator / denominator));
+    if (fine)
+    {
+      const FineColor scaled = _getFine(index).scaled(numerator, denominator);
+      dithered |= ((FineColor::shown(scaled.r) | FineColor::shown(scaled.g) | FineColor::shown(scaled.b)) & 0xff) != 0;
+      _pixels.SetPixelColor(index, RgbColor(FineColor::dither(scaled.r, _ditherFrame, index),
+                                            FineColor::dither(scaled.g, _ditherFrame + 1, index),
+                                            FineColor::dither(scaled.b, _ditherFrame + 2, index)));
+    }
+    else
+    {
+      _pixels.SetPixelColor(index, RgbColor(color.R * numerator / denominator,
+                                            color.G * numerator / denominator,
+                                            color.B * numerator / denominator));
+    }
   }
-  _pixels.Show();
+  if (dirty || dithered || _dithered)
+  {
+    _pixels.Show();
+  }
+  _dithered = dithered;
   for (uint16_t index = 0; index < count; index++)
   {
     _pixels.SetPixelColor(index, _unscaled[index]);
@@ -180,28 +234,50 @@ void Display::_drawRealtime()
 void Display::frameHex(String &out)
 {
   static const char digits[] = "0123456789abcdef";
-  auto append = [&](uint16_t pixel) {
-    RgbColor color = _pixels.GetPixelColor(pixel);
-    const uint8_t channels[] = {color.R, color.G, color.B};
-    for (uint8_t value : channels)
+  const bool fine = _isFineMoving();
+  bool fractions = false;
+  // Appends one byte per channel: the levels, or their fractions.
+  auto append = [&](uint16_t pixel, uint8_t shift) {
+    FineColor color;
+    if (fine)
     {
-      out += digits[value >> 4];
-      out += digits[value & 15];
+      color = _getFine(pixel);
+    }
+    else
+    {
+      RgbColor plain = _pixels.GetPixelColor(pixel);
+      color = FineColor(plain.R << 8, plain.G << 8, plain.B << 8);
+    }
+    const uint16_t channels[] = {FineColor::shown(color.r), FineColor::shown(color.g), FineColor::shown(color.b)};
+    for (uint16_t value : channels)
+    {
+      fractions |= (value & 0xff) != 0;
+      uint8_t part = value >> shift;
+      out += digits[part >> 4];
+      out += digits[part & 15];
     }
   };
-  out.reserve(out.length() + (NEOPIXEL_ROWS * NEOPIXEL_COLUMNS + NEOPIXEL_SIGNALS) * 6);
-  for (int y = 0; y < NEOPIXEL_ROWS; y++)
-  {
-    for (int x = 0; x < NEOPIXEL_COLUMNS; x++)
+  auto appendAll = [&](uint8_t shift) {
+    for (int y = 0; y < NEOPIXEL_ROWS; y++)
     {
-      append(_clockFace->map(x, y));
+      for (int x = 0; x < NEOPIXEL_COLUMNS; x++)
+      {
+        append(_clockFace->map(x, y), shift);
+      }
     }
-  }
-  const ClockFace::Corners corners[] = {ClockFace::TopLeft, ClockFace::TopRight,
-                                        ClockFace::BottomRight, ClockFace::BottomLeft};
-  for (ClockFace::Corners corner : corners)
+    const ClockFace::Corners corners[] = {ClockFace::TopLeft, ClockFace::TopRight,
+                                          ClockFace::BottomRight, ClockFace::BottomLeft};
+    for (ClockFace::Corners corner : corners)
+    {
+      append(_clockFace->mapMinute(corner), shift);
+    }
+  };
+  const size_t length = (NEOPIXEL_ROWS * NEOPIXEL_COLUMNS + NEOPIXEL_SIGNALS) * 6;
+  out.reserve(out.length() + (fine ? 2 * length : length));
+  appendAll(8);
+  if (fractions)
   {
-    append(_clockFace->mapMinute(corner));
+    appendAll(0);
   }
 }
 
@@ -288,12 +364,14 @@ void Display::_update(int animationSpeed)
 
   for (uint16_t index = 0; index < state.size(); index++)
   {
-    _fadeFrom[index] = _pixels.GetPixelColor(index);
-    _fadeTo[index] = _off ? black : (state[index] ? _litColor(index) : black);
+    _fadeFrom[index] = _getFine(index);
+    _fadeTo[index] = !_off && state[index] ? _litColor(index) : FineColor();
 
     _animations.StartAnimation(index, animationSpeed, [this, index](const AnimationParam &param) {
       float progress = NeoEase::QuadraticIn(param.progress);
-      _pixels.SetPixelColor(index, RgbColor::LinearBlend(_fadeFrom[index], _fadeTo[index], progress));
+      // Effects keep moving during the fade, or they would jump after it.
+      const bool moving = _effect != EFFECT_NONE && !_off && _clockFace->getState()[index];
+      _setFine(index, FineColor::blend(_fadeFrom[index], moving ? _litColor(index) : _fadeTo[index], progress));
     });
   }
 }
@@ -355,7 +433,7 @@ void Display::_mapColumns()
   _pixelColumn[_clockFace->mapMinute(ClockFace::BottomRight)] = 1;
 }
 
-RgbColor Display::_litColor(uint16_t index)
+FineColor Display::_litColor(uint16_t index)
 {
   RgbColor color = _brightnessController.getCorrectedColor();
   unsigned long now = millis();
@@ -370,15 +448,16 @@ RgbColor Display::_litColor(uint16_t index)
     {
       hue = (now % 6000) / 6000.0f + _pixelColumn[index];
     }
-    return HsbColor(hue - floorf(hue), 1.0f, HsbColor(color).B);
+    return FineColor::fromHue(hue - floorf(hue), max(color.R, max(color.G, color.B)) << 8);
   }
   case EFFECT_BREATHE:
   {
     float wave = 0.5f - 0.5f * cosf(2 * PI * (now % 4000) / 4000.0f);
-    return color.Dim(64 + 191 * wave);
+    const float level = 256 * (0.25f + 0.75f * wave);
+    return FineColor(color.R * level, color.G * level, color.B * level);
   }
   default:
-    return color;
+    return FineColor(color.R << 8, color.G << 8, color.B << 8);
   }
 }
 
@@ -389,7 +468,7 @@ void Display::_renderEffect()
   {
     if (state[index])
     {
-      _pixels.SetPixelColor(index, _litColor(index));
+      _setFine(index, _litColor(index));
     }
   }
 }
