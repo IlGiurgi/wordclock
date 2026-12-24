@@ -49,6 +49,10 @@
   let undo = [];
   let ink = '0';
 
+  // The Italian face, and its letter with an apostrophe: the L of L'UNA.
+  const ITALIAN = 3;
+  const ITALIAN_APOSTROPHE = 13;
+
   // Tiny element builder: h('div', {class: 'x', onclick: f}, child, ...).
   function h(tag, attrs, ...children) {
     const el = document.createElement(tag);
@@ -219,6 +223,18 @@
     return face;
   }
 
+  // The name of the product, two of its letters lit like on the clock.
+  function wordmark() {
+    return h('span', { class: 'word', 'aria-label': 'sonole' }, 's', h('b', {}, 'o'), 'n', h('b', {}, 'o'), 'le');
+  }
+
+  // A clock that was given its own name shows that one.
+  function showName(name) {
+    const own = name && name !== 'WordClock' ? name : null;
+    $('ctlName').replaceChildren(own || wordmark());
+    document.title = own || 'sonole';
+  }
+
   function setLetters(lang) {
     const text = FACES[lang] || FACES[0];
     if (text === letters) {
@@ -228,7 +244,11 @@
     try {
       localStorage.setItem('wcLang', lang);
     } catch (e) { }
-    Array.from($('ctlGrid').children).forEach((cell, i) => (cell.textContent = text[i]));
+    Array.from($('ctlGrid').children).forEach((cell, i) => {
+      cell.textContent = text[i];
+      // L'UNA: the apostrophe shares the letter's LED.
+      cell.classList.toggle('apostrophe', +lang === ITALIAN && i === ITALIAN_APOSTROPHE);
+    });
   }
 
   // Paints a frame: 114 colors as hex, letters first, then the corners. The
@@ -729,7 +749,7 @@
     const first = state === null;
     state = s;
 
-    $('ctlName').textContent = s.name;
+    showName(s.name);
     setLetters(s.lang);
     const hms = s.time.substring(11, 19).split(':').map(Number);
     const seconds = hms[0] * 3600 + hms[1] * 60 + (hms[2] || 0);
@@ -856,7 +876,7 @@
       sys.prepend(h('legend', {}, 'Network'));
     }
     const stage = h('div', { class: 'stage' },
-      h('div', { class: 'top' }, h('h1', { id: 'ctlName' }, 'WordClock'), h('span', { class: 'link', id: 'ctlLink' }, 'Connecting')),
+      h('div', { class: 'top' }, h('img', { class: 'mark', src: 'logo.svg', alt: '' }), h('h1', { id: 'ctlName' }, wordmark()), h('span', { class: 'link', id: 'ctlLink' }, 'Connecting')),
       buildFace(),
       h('div', { class: 'readout' },
         h('div', {}, h('div', { class: 'now', id: 'ctlNow' }, '--:--'), h('span', { class: 'mode', id: 'ctlMode' })),

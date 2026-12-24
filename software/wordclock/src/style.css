@@ -1,4 +1,4 @@
-/* WordClock console. The live copy of the clock face is the one bold
+/* sonole console. The live copy of the clock face is the one bold
    element; everything around it stays quiet. The accent is the color of the
    letters (--c), set by control.js. */
 :root {
@@ -130,6 +130,22 @@ body>div {
   max-width: 520px;
 }
 
+.top .mark {
+  width: 34px;
+  height: 34px;
+  align-self: center;
+}
+
+.word {
+  font: 300 1.4em/1 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .02em;
+}
+
+.word b {
+  font-weight: inherit;
+  color: #7cc4ff;
+}
+
 .top h1 {
   margin: 0;
   font: 600 1.35em/1 var(--display);
@@ -189,6 +205,18 @@ body.offline .link::before {
   place-items: center;
   color: #182133;
   transition: color .1s, text-shadow .1s, background .1s, box-shadow .1s;
+}
+
+/* Out of the flow, so the letter stays centered. */
+.grid .apostrophe {
+  position: relative;
+}
+
+.grid .apostrophe::after {
+  content: '\2019';
+  position: absolute;
+  left: calc(50% + .3em);
+  top: calc(50% - .5em);
 }
 
 .grid span.on {
